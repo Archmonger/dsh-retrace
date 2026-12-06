@@ -6,6 +6,12 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [Unreleased] · `foldSurface` 跨宿主代际解析
+
+- 兼容宿主 0.2.3-alpha.4+：面折叠入口 `foldSurface` 已从 `@deepseek-ai/dsh-session` 挪到 `@deepseek-ai/dsh-session-store`。新增 `lib/kernel-fold.js` 在两代之间解析（旧宿主仍取 `dsh-session`，新宿主取 `session-store`），修复新宿主上插件在 import 期报 `does not provide an export named 'foldSurface'` 而整体不激活的问题（`rollback`/`checkpoint-restore`/`adapter/dsh` 改为从该模块取）
+- `dsh-log-contract` 改为按需懒加载：该包（截至 0.3.49）有同一缺陷，静态 import 会把插件拖垮；不可用时只有 doctor 端点报可见错误（`contract-unavailable`），其余功能照常
+- `package.json`：`@deepseek-ai/dsh-session-store` 列为可选 peer（仅新宿主需要）
+
 ## [0.4.165] — 2026-12-02 · 请求前阈值检查接线修正
 
 - 修正阈值检查在真实装配中的接线（此前该检查可能从未生效）：超窗请求现在会在**发出前**被本地拒绝并提示折叠

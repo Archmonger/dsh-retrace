@@ -9,6 +9,20 @@
 | Version/checkpoint list empty after upgrade | plugin data bundle not refreshed | `dsh plugin --profile <profile> add dsh-retrace` |
 | Title/rename behaves differently | automatic title path guarded differently by the host | rename manually; automatic bootstrap is off by default |
 | Recall/edit reports a contract error | host tightened event shape rules | upgrade `dsh-log-contract` to >= 0.3.18 and retry |
+| Plugin never activates after a host upgrade, log shows `does not provide an export named 'foldSurface'` | host moved `foldSurface` from `@deepseek-ai/dsh-session` to `@deepseek-ai/dsh-session-store` (0.2.3-alpha.4 generation) | upgrade `dsh-retrace` to a build that resolves the fold entry across both generations (see below) |
+
+## Kernel `foldSurface` across host generations
+
+The host moved the surface-fold entry point between package generations:
+
+| Host generation | Where `foldSurface` lives |
+|---|---|
+| `@deepseek-ai/dsh-session` ≤ 0.2.2 (incl. 0.2.2-rc.5) | `@deepseek-ai/dsh-session` |
+| `@deepseek-ai/dsh-session` 0.2.3-alpha.4+ | `@deepseek-ai/dsh-session-store` (that package only exists from this generation on) |
+
+`lib/kernel-fold.js` resolves it at load time: a namespace import of `@deepseek-ai/dsh-session` (no named-export check, so old hosts link) and, only when the symbol is absent, a dynamic import of `@deepseek-ai/dsh-session-store` (so hosts without that package still link). Neither side can be a static named import: on old hosts the store package does not exist, and on new hosts `dsh-session` no longer exports the symbol — both fail at link time with a `SyntaxError`/`ERR_MODULE_NOT_FOUND` that keeps the whole plugin from activating.
+
+`dsh-log-contract` has the same defect through 0.3.49 (`lib/vocab.js`, `lib/host-probes.js` import `foldSurface` from `@deepseek-ai/dsh-session`). It is therefore loaded lazily here: when it cannot link, only the doctor endpoint reports a visible `contract-unavailable` error and the rest of the plugin keeps working. Upgrade `dsh-log-contract` once it resolves the entry from `@deepseek-ai/dsh-session-store`.
 
 Exact error strings and historical details are kept in the project history (CHANGELOG), not in this table.
 
