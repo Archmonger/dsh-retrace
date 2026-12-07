@@ -6,6 +6,13 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.169] — 2026-12-06 · 修复宿主激活失败（foldSurface 链接期报错）
+
+- 修复：新版宿主（0.2.3-alpha 代际）里插件无法启用，报 `SyntaxError: The requested module '@deepseek-ai/dsh-session' does not provide an export named 'foldSurface'`。根因是该符号已迁到 `@deepseek-ai/dsh-session-store`，而插件图里仍有一处**静态**引入（`versioning.js` 引 `dsh-log-contract`，后者又静态引 `foldSurface`），模块链接期即失败，整个宿主半不加载 ⇒ 所有 `/api/plugins/retrace/*` 端点 404（编辑、删除、回复改写全部失效）
+- 修复：`foldSurface` 改为代际感知解析（旧入口优先，缺失回退 `@deepseek-ai/dsh-session-store`），`rollback.js` / `checkpoint-restore.js` 统一从适配器取；`dsh-log-contract` 只在真正扫描时才动态加载
+- 修复：`doctorScan` 变为异步（诊断路由相应 `await`），不再因依赖缺失而拖垮激活
+- 兼容性：新增可选 peer 依赖 `@deepseek-ai/dsh-session-store`
+
 ## [0.4.168] — 2026-12-06 · 聊天内编辑：删除消息、编辑回复，设置项收敛
 
 - **删除消息**：用户消息操作行新增垃圾桶；确认框给出「取消 / 只删这条 / 从这里删除历史」。按设计不可逆——被删范围永久离开模型上下文（日志只增不减，界面不提供回退入口）
