@@ -66,7 +66,7 @@ dsh plugin --profile desktop add dsh-simple-chat-edit    # DSH Desktop
 dsh plugin --profile desktop add dshmarket    # one time
 ```
 
-After the restart, hover any assistant reply → **↩ / ↻**; any user message → **✎**.
+After the restart, hover any assistant reply → **↻ / ✎ / 🗑**; any user message → **✎ / ‹ n/m › / 🗑**.
 Full steps in [📦 Installation](#-installation).
 
 ---
@@ -91,7 +91,7 @@ Full steps in [📦 Installation](#-installation).
 
 | **✎ Edit in place** | pencil in the row under any user message | The bubble becomes an edit field; the version ring `‹ n/m ›` shows which edit of that message you are looking at. Submitting stops the in-flight reply first (setting, on by default) and restarts the conversation from that message. |
 | **🗑 Delete message** | trash in the row under any user message, or in an assistant reply's tail | A confirmation dialog offers **Cancel** / **Only this message** / **Delete history from here**. Irreversible by design: the deleted range leaves the model context for good. |
-| **✎ Edit a reply** | pencil in an assistant reply's tail | Rewrites the reply's **text and reasoning** retroactively; tool calls, images and other structural blocks stay as they are (hidden in the edited view, still in the log). "Restore original" undoes the rewrite. |
+| **✎ Edit a reply** | pencil in an assistant reply's tail | Rewrites the reply's **text and reasoning** retroactively and lets you **remove any element** — every element (text, reasoning, image, tool call) carries a keep checkbox, with **Select all / Unselect all** at the top. Tool calls can be removed but never rewritten. The log and the model context stay untouched; "Restore original" undoes the edit. |
 
 ### Undoing a recall
 
@@ -104,7 +104,7 @@ Full steps in [📦 Installation](#-installation).
 
 | | What | |
 |---|---|---|
-| 🕘 | **Unified restore list** | one **Checkpoints** tab in the conversation view — **change records and pre-operation file snapshots in ONE list**. Each row shows the round (when the log has it), type, time, message count, file-change badges, and old-vs-new input (collapsed by default); pushed live via `session/projection` (no polling), windowed for long histories, nested history browsable outline-style |
+| 🕘 | **Unified restore list** | one **Edit History** tab in the conversation view — **change records and pre-operation file snapshots in ONE list**. Each row shows the round (when the log has it), type, time, message count, file-change badges, and old-vs-new input (collapsed by default); pushed live via `session/projection` (no polling), windowed for long histories, nested history browsable outline-style |
 | ↩️ | **Rollback** | **three-way choice: context-only / artifacts-only / both**, with a dry-run preview. Rollback is **always available**; when an entry has no file preimage only context rollback is selectable (the other two are disabled with a reason). A **confirm dialog** lists the round, messages removed, file actions and a risk note (export first). Preview refuses while the agent is running; preview/rollback failures are shown instead of failing silently; a rollback is itself a new checkpoint (`restore`) |
 | ⤓ | **Export as…** | **read-only** zip of exactly that entry (`manifest.json` + the captured file preimages + the original text); it **never rolls anything back**. Uses the host preimage store when available, otherwise a manifest-only archive with a visible note |
 | 🎛 | **Three fixed actions per row** | **Jump to conversation / Rollback / Export as…**, always in that order; an **older host** shows an explicit "upgrade and restart" notice instead of silently missing features |
@@ -254,7 +254,7 @@ All settings live on the plugin's **own page** — main menu → **Plugins** →
 | Setting | Default | Description |
 | --- | --- | --- |
 | **Stop ongoing chat after submitting an edit** | on | On: submitting an edit stops the in-flight reply first, then re-sends. Off: the edit is submitted immediately without waiting for the stop. |
-| **Checkpoints & artifact snapshots** | on | On: every recall/edit records a checkpoint (messages and touched files) powering the checkpoint list and artifact rollback. Off: only rewinds context — no checkpoint records, no artifact tracking (lightest). |
+| **Edit history & artifact snapshots** | on | On: every recall/edit records a checkpoint (messages and touched files) powering the edit-history list and artifact rollback. Off: only rewinds context — no checkpoint records, no artifact tracking (lightest). |
 | **Git integration** | on | On: use git to record and roll back when the workspace is a repository (never auto-commits, never touches your branches); non-repo workspaces can enable git from the checkpoint view. Off: built-in snapshots under the plugin data home only — the plugin never touches the workspace git state; features are equivalent. |
 
 > **Retention is fixed and per conversation** — not a setting. Each
@@ -302,7 +302,7 @@ retention is the fixed bound described above.
      **Restore display** button and the **True restore** action,
    - the `retrace` entry in the `conversation.chat.assistant-actions`
      strip (recall / regenerate),
-   - the **Checkpoints** view and the preference toggles under Settings → General.
+   - the **Edit History** view and the plugin page under Plugins → dsh-simple-chat-edit.
 
 > Two different layers are at play: the **durable transcript** (append-only; old
 > events are never rewritten or deleted) and the **model-visible surface** (rewound
@@ -420,7 +420,7 @@ the **host surface**, not by semver alone.
 - **Undo**: Restore display (view) and True restore (log level, in place).
 - In-session **checkpoint timeline** + **artifact rollback** (git-first, snapshot
   fallback, dry-run preview, jump-to-conversation).
-- **Edit in place** (pencil + version ring), **delete a message** (with confirmation) and **edit a reply** (text/reasoning only).
+- **Edit in place** (pencil + version ring), **delete a message** (with confirmation) and **edit a reply** (remove any element; rewrite text/reasoning).
 - **Real-time watchdog** — snapshots the log at the first sign of concurrent writes.
 - Companion **`dsh-log-contract`**: 30+ offline contract rules + in-place repair
   (`fix --neutralize` / `--clip-crossstep`) for sessions that would fail `/compact`.
