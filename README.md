@@ -2,9 +2,9 @@
 
 # 🧭 dsh-simple-chat-edit
 
-**Recall · Resend (restart from here) · Regenerate**, plus **write-safe** in-conversation
-versioning — the **Agent business layer (production-grade guarantees)** for
-DeepSeek Harness.
+**Edit any message in place · delete a message · regenerate**, plus **write-safe**
+in-conversation versioning — the **Agent business layer (production-grade guarantees)**
+for DeepSeek Harness.
 
 [![npm version](https://img.shields.io/npm/v/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
@@ -23,6 +23,17 @@ conversation **and its artifacts** together, and keeps **every new rewind legal*
 it cannot dirty the log, and new markers create **no token-meter pairing debt**
 (two-segment atomic pairs land by construction).
 
+**Simple chat edit** — every user message carries a pencil and a version ring
+`‹ 2/4 ›` in its native action row (hover, exactly like copy/timestamp). Click
+the pencil and the bubble itself becomes the edit field: submitting it rewinds
+the conversation to that point and re-sends the new text, so the chat looks like
+it simply restarted from there. The trash icon deletes a message — **only this
+message** or **everything from here on** — behind an explicit confirmation
+(deletion is irreversible: the log only ever grows). Assistant replies carry
+their own pencil: their text and reasoning can be rewritten retroactively
+(tool calls, images and other structural blocks are left untouched, so an edit
+can never break the conversation).
+
 > ⚠️ **Honest scope (matches the companion contract's own note)**: sessions that
 > already contain **legacy single-segment markers** — written by older versions —
 > are **known design debt**. Before `/compact`, run the companion `check` and
@@ -35,7 +46,7 @@ it cannot dirty the log, and new markers create **no token-meter pairing debt**
 
 > Versions: [VERSIONS.md](./VERSIONS.md)
 
-> **0.4.167 is the current release** — install/pin `0.4.167` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.167` examples below apply to this release.
+> **0.4.168 is the current release** — install/pin `0.4.168` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.168` examples below apply to this release.
 
 ## ⚡ One-minute install
 
@@ -78,6 +89,10 @@ Full steps in [📦 Installation](#-installation).
 | **✎ Resend (restart from here)** | row under any user message | The primary meaning is **restart from this message**: this round and everything after it is rewound and the new text is re-sent, so the conversation continues on a new timeline branch. If that range is refused by the guard (too large to rewrite in place), the error offers a fallback action — **Change this text only (keep what follows)**. A collapsed **"original input"** reference sits right under the new message — click to expand, configurable off. |
 | **↻ Regenerate** | hover any assistant reply | The reply (and everything after it) is rewound and hidden, then the original prompt is re-sent so the agent answers again. |
 
+| **✎ Edit in place** | pencil in the row under any user message | The bubble becomes an edit field; the version ring `‹ n/m ›` shows which edit of that message you are looking at. Submitting stops the in-flight reply first (setting, on by default) and restarts the conversation from that message. |
+| **🗑 Delete message** | trash in the row under any user message, or in an assistant reply's tail | A confirmation dialog offers **Cancel** / **Only this message** / **Delete history from here**. Irreversible by design: the deleted range leaves the model context for good. |
+| **✎ Edit a reply** | pencil in an assistant reply's tail | Rewrites the reply's **text and reasoning** retroactively; tool calls, images and other structural blocks stay as they are (hidden in the edited view, still in the log). "Restore original" undoes the rewrite. |
+
 ### Undoing a recall
 
 | Action | Scope | What happens |
@@ -95,7 +110,7 @@ Full steps in [📦 Installation](#-installation).
 | 🎛 | **Three fixed actions per row** | **Jump to conversation / Rollback / Export as…**, always in that order; an **older host** shows an explicit "upgrade and restart" notice instead of silently missing features |
 | 🧬 | **External binding id (optional)** | a **read-only** per-session binding id for stable cross-view references; the plugin **does not generate identifiers, keeps no mapping table, and never renames or prefixes conversation titles** |
 | 🧭 | **Jump-to-conversation** | one click from a checkpoint to that point in the conversation (auto-loads history, anchor highlight); when the point is out of the auto-load budget the reason is reported instead of nothing happening |
-| 🧹 | **Bounded storage** | snapshots keep the most recent N checkpoints (default 50); throttled background sweep prunes truncated ones |
+| 🧹 | **Bounded storage** | per conversation: newest 200 versions and 200 checkpoint records, newest 50 of which keep file preimages; a throttled background sweep prunes the rest (the log itself is never pruned) |
 
 > **Rollback on a damaged log** is not silent: the host's strict replay is the
 > authority, but a single malformed event (for example a malformed replace row
@@ -153,7 +168,7 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```json
    {
      "dependencies": {
-       "dsh-simple-chat-edit": "^0.4.167"
+       "dsh-simple-chat-edit": "^0.4.168"
      },
      "dsh": {
        "profile": {
@@ -224,33 +239,6 @@ install the package into a profile (section 2) or let hot reload pick up the bun
 
 ---
 
-## 🔒 Close guard (don't lose work by accident)
-
-Before you exit or reload, know what is still running:
-
-| | What | |
-|---|---|---|
-| 🛡️ | **Running-work detection** | every session is scanned for live work: agent running, queued inbox items, background jobs, unclosed turns |
-| 📋 | **Running banner** | sessions with live work show a persistent in-page banner (short session code + reasons), so you can see it before quitting |
-| ⚠️ | **Exit prompt** | on plugin dispose (app exit / reload) a Chinese notice lists each running session and why it is considered busy — it only warns, it never cancels your running agent |
-| 🔒 | **Page-close interception** | The desktop never arms the host's native confirm dialog; it uses a **page-drawn confirm gate** instead: it draws the box and **verifies visibility synchronously** before blocking (`preventDefault`); if it cannot draw, is not visible, or the page is hidden ⇒ **lets the close through immediately**; the dialog waits for your choice (**Esc = cancel**); a **Web-Worker watchdog** (immune to background throttling) is only the *last* resort. Turning off "Exit confirmation (close guard)" recovers immediately (**no restart**) |
-| 🔎 | **Query surface** | `retrace.runningState` (host RPC) + `GET\|POST /api/plugins/retrace/runningState` (HTTP) — same shape on both transports; the all-sessions shape also carries the host-reported page surface (`surface` / `quitVeto`) |
-
-> **How the close confirm behaves (user-visible)**: whether the host pops its own
-> **native** quit confirmation is decided **jointly by the host and the page**. On a
-> desktop shell the plugin does **not** use the host's native dialog — it draws its
-> **own in-page confirmation** (Esc cancels). If the page cannot draw that box, the
-> box is not visible, or the page itself is hidden, the close is let through
-> immediately. Turning off "Exit confirmation (close guard)" reverts to the host's
-> default behaviour (no restart needed).
->
-> **Known limitation (stated plainly)**: some desktop shells route quit **around
-> the page entirely** (e.g. the tray item destroys the window directly, or the X
-> button merely hides the window) ⇒ on those shells a plugin **cannot** show a
-> confirm dialog at quit time; it **needs a shell seam** (a `will-prevent-unload`
-> handler, or a pre-quit prompt hook). If the app cannot quit, turning off "Exit
-> confirmation (close guard)" recovers immediately (no restart).
-
 ## 🧬 External binding id (optional)
 
 - The plugin **does not generate or assign conversation identifiers**, keeps **no mapping table**, and **never renames or prefixes conversation titles**.
@@ -258,25 +246,29 @@ Before you exit or reload, know what is still running:
 - How such an id is produced or mapped is **maintained by the integrator** — the plugin does not document or ship a generation algorithm, table, or format.
 - Titles written by **earlier versions** that still carry a plugin prefix can be restored with the maintenance op **`restoreSessionTitles`** (rename only; conversation content is never touched).
 
-## ⚙️ Settings → General
+## ⚙️ Settings
+
+All settings live on the plugin's **own page** — main menu → **Plugins** →
+**dsh-simple-chat-edit** (nothing is added to the app's global settings).
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| **Show the original input after editing** | on | A collapsed "original input" reference under the re-sent message showing the **most recent** replaced text (reference only — never sent to the model). |
+| **Stop ongoing chat after submitting an edit** | on | On: submitting an edit stops the in-flight reply first, then re-sends. Off: the edit is submitted immediately without waiting for the stop. |
 | **Checkpoints & artifact snapshots** | on | On: every recall/edit records a checkpoint (messages and touched files) powering the checkpoint list and artifact rollback. Off: only rewinds context — no checkpoint records, no artifact tracking (lightest). |
-| **Summarize old content with AI** | off | On: each recall/edit makes one small model call to summarize the discarded old content. Requires the host `llm` service (the official `@deepseek-ai/dsh-llm`); absent ⇒ it degrades to **verbatim excerpts only**. Off: **zero LLM calls**; the verbatim excerpt (zero token cost) is **always recorded**. At most one small call per operation (input text capped at 500 characters, ≤200 output tokens, 5 s timeout); model and credentials follow the session's own default selection, and the plugin adds **no configuration surface of its own**. |
 | **Git integration** | on | On: use git to record and roll back when the workspace is a repository (never auto-commits, never touches your branches); non-repo workspaces can enable git from the checkpoint view. Off: built-in snapshots under the plugin data home only — the plugin never touches the workspace git state; features are equivalent. |
-| **Checkpoint retention limit** | 50 | File snapshots are kept for the most recent N checkpoints; older ones are pruned automatically (checkpoint records and the audit trail are always kept). |
-| **Exit confirmation (close guard)** | off | On: confirm before the page closes when sessions have running or unfinished work (the plugin draws its own dialog; Esc cancels). Off by default because the gate can also intercept an in-app reload — see [🔒 Close guard](#-close-guard-dont-lose-work-by-accident) for the desktop details and the self-recovery note. |
 
-The two toggles "hide shadowed messages per marker" and "start a fresh
-conversation after editing" no longer exist: recall/resend/regenerate always hide
-what they replaced (a single marker that would hide more than 40% of the
-conversation degrades to notice-only, so history never silently vanishes), and
-resend always uses the "restart from here" semantics with the fallback action
-described above.
+> **Retention is fixed and per conversation** — not a setting. Each
+> conversation's checkpoint list keeps the newest **200** versions and the
+> newest **200** checkpoint records, of which the newest **50** also keep file
+> preimages; older objects are pruned by a throttled background sweep. The
+> conversation log itself is never pruned — every rewind stays replayable.
 
----
+The toggles "hide shadowed messages per marker", "start a fresh conversation
+after editing", "Summarize old content with AI", "Exit confirmation (close
+guard)" and "Checkpoint retention limit" no longer exist: recall/resend/regenerate
+always hide what they replaced, resend always means "restart from here", the
+plugin never calls an LLM for summaries, it never intercepts the page close, and
+retention is the fixed bound described above.
 
 ## 🧠 How it works
 
@@ -347,7 +339,7 @@ Historical details and exact error strings live in [CHANGELOG.md](./CHANGELOG.md
 ### Upgrading
 
 ```bash
-dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.167
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.168
 # then restart DSH — plugins are not hot-reloaded
 ```
 
@@ -371,7 +363,7 @@ whole tree down, so recover first and diagnose second:
 
 ### Pinning
 
-Pin an exact plugin version (`dsh-simple-chat-edit@0.4.167`) and let `dsh-log-contract` resolve to
+Pin an exact plugin version (`dsh-simple-chat-edit@0.4.168`) and let `dsh-log-contract` resolve to
 `>=0.3.18`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
 the **host surface**, not by semver alone.
 
@@ -428,7 +420,7 @@ the **host surface**, not by semver alone.
 - **Undo**: Restore display (view) and True restore (log level, in place).
 - In-session **checkpoint timeline** + **artifact rollback** (git-first, snapshot
   fallback, dry-run preview, jump-to-conversation).
-- **Close guard** (running-work banner, exit notice, page-drawn confirm gate).
+- **Edit in place** (pencil + version ring), **delete a message** (with confirmation) and **edit a reply** (text/reasoning only).
 - **Real-time watchdog** — snapshots the log at the first sign of concurrent writes.
 - Companion **`dsh-log-contract`**: 30+ offline contract rules + in-place repair
   (`fix --neutralize` / `--clip-crossstep`) for sessions that would fail `/compact`.

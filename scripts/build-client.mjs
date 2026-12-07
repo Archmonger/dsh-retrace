@@ -22,7 +22,7 @@ const result = await build({
   format: 'cjs',
   platform: 'browser',
   target: 'es2020',
-  external: ['react'],
+  external: ['react', 'react-dom'],
   write: false,
   logLevel: 'warning',
 })
