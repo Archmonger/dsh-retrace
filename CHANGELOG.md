@@ -6,6 +6,13 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.170] — 2026-12-06 · 大幅改写前二次确认（事故修复）
+
+- 事故：编辑一条消息（`fromScratch` 语义 = 从此处重新开始）在长会话里会遮蔽**整段历史**，旧守卫把「遮蔽节点数 / 事件总数」当占比（现场 4199 / 15687 ≈ 0.27），判为「非极端」直接放行 ⇒ 界面上历史瞬间消失且无任何提示、无回退入口
+- 修复：占比分母改为**对话节点数**（surface nodes），并新增绝对线——单次改写遮蔽 **≥ 500 个对话节点**即触发确认
+- 修复：用户显式编辑/撤回不再豁免守卫；守卫改为返回 `needsConfirm` + 精确遮蔽数，客户端弹出「会移除 N 条消息」确认框，用户确认后才带 `confirmLargeSpan: true` 重试
+- 说明：被遮蔽的原始事件仍完整保留在会话日志里，可离线修复；本次已按此方式恢复受损会话
+
 ## [0.4.169] — 2026-12-06 · 修复宿主激活失败（foldSurface 链接期报错）
 
 - 修复：新版宿主（0.2.3-alpha 代际）里插件无法启用，报 `SyntaxError: The requested module '@deepseek-ai/dsh-session' does not provide an export named 'foldSurface'`。根因是该符号已迁到 `@deepseek-ai/dsh-session-store`，而插件图里仍有一处**静态**引入（`versioning.js` 引 `dsh-log-contract`，后者又静态引 `foldSurface`），模块链接期即失败，整个宿主半不加载 ⇒ 所有 `/api/plugins/retrace/*` 端点 404（编辑、删除、回复改写全部失效）
