@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * dsh-retrace · bin/retrace.mjs
+ * dsh-simple-chat-edit · bin/retrace.mjs
  *
  * 会话日志考古 CLI——只读，不写任何日志。
  *
@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import { loadSessionLog, extractToolOutputs, auditToolCalls } from 'dsh-log-contract';
 import { replayFileHistory, diffLines, resolveSessionFile, lineageOf } from '../lib/archaeology-cli.js';
 
-const USAGE = `dsh-retrace 考古 CLI —— 会话日志数据/审计资产挖掘（只读）
+const USAGE = `dsh-simple-chat-edit 考古 CLI —— 会话日志数据/审计资产挖掘（只读）
 
 用法：
   retrace index <session> [--json]

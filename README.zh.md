@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🧭 dsh-retrace
+# 🧭 dsh-simple-chat-edit
 
 **撤回 · 重发（从这条重开）· 重新生成**，加上**写安全**的会话版本化 —— DeepSeek Harness 的
 **Agent 业务层（生产级保证）** 实现。
 
-[![npm version](https://img.shields.io/npm/v/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
-[![License: MIT](https://img.shields.io/npm/l/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
+[![npm version](https://img.shields.io/npm/v/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
+[![License: MIT](https://img.shields.io/npm/l/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
 [![DSH plugin](https://img.shields.io/badge/DSH-plugin-4A90D9)](https://github.com/topics/dsh-plugin)
 
 **简体中文** · [English](./README.md)
@@ -16,7 +16,7 @@
 
 **撤回 / 重发 / 重新生成** —— 每个会话都该有的三个操作。但回退不只是「撤掉一条
 消息」：DeepSeek Harness 把对话存在 append-only 事件日志里，撤回只回退上下文，改过的
-**产物文件不会自动还原**。dsh-retrace 把对话**和它的产物**一起版本化，并保证
+**产物文件不会自动还原**。dsh-simple-chat-edit 把对话**和它的产物**一起版本化，并保证
 **每一次新的回退都合法**——不会弄脏日志，新写入的 marker **不产生 token-meter 配对债**
 （两段原子对按构造即通过）。
 
@@ -30,21 +30,21 @@
 
 > 版本索引：[VERSIONS.md](./VERSIONS.md)
 
-> **0.4.167 为当前版本**——安装/固定请用 `0.4.167`（**GitHub Release 已发，npm 待发**；npm 最新可安装版本仍为 `0.4.139`，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-retrace@0.4.167` 示例适用于该版本。
+> **0.4.167 为当前版本**——安装/固定请用 `0.4.167`（**GitHub Release 已发，npm 待发**；npm 最新可安装版本仍为 `0.4.139`，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-simple-chat-edit@0.4.167` 示例适用于该版本。
 
 ## ⚡ 一分钟安装
 
 > 需要带 `dsh` CLI 的 DeepSeek Harness；装完**重启 DSH** 生效（运行中的应用不会热加载）。
 
 ```sh
-dsh plugin --profile desktop add dsh-retrace    # DSH 桌面版
-# 或 Web 部署：dsh plugin --profile web add dsh-retrace
+dsh plugin --profile desktop add dsh-simple-chat-edit    # DSH 桌面版
+# 或 Web 部署：dsh plugin --profile web add dsh-simple-chat-edit
 # 或从解压后的检出 / ZIP：
-#   dsh plugin --profile desktop add ~/plugins/dsh-retrace
+#   dsh plugin --profile desktop add ~/plugins/dsh-simple-chat-edit
 ```
 
 **没有命令行？** 先装一次社区插件市场，再在 **设置 → Plugin Market** 搜
-**dsh-retrace** 一键安装：
+**dsh-simple-chat-edit** 一键安装：
 
 ```sh
 dsh plugin --profile desktop add dshmarket    # 只需一次
@@ -113,21 +113,21 @@ dsh plugin --profile desktop add dshmarket    # 只需一次
 包声明了 `dsh.bundle` 清单，可通过官方插件路径安装到任意 profile：
 
 ```sh
-dsh plugin --profile <name> add dsh-retrace
+dsh plugin --profile <name> add dsh-simple-chat-edit
 ```
 
 > ⚠️ **安装后需要重启。** 安装会写入新文件并重新生成 profile 组合，但运行中的应用
 > **不会**热加载 bundle —— 请**退出并重新打开 DSH Desktop**（独立 Web 部署则重启
 > `dsh` 进程）来加载插件。卸载：`dsh plugin --profile <name> remove
-> dsh-retrace`（卸载后同样需要重启）。
+> dsh-simple-chat-edit`（卸载后同样需要重启）。
 
 ### 2. 手动安装（不依赖 `dsh` CLI）
 
 用纯文件编辑 + `pnpm` 装进同一个 profile —— 也就是 `dsh plugin add` 帮你做的那些步骤：
 
-> **下载了 ZIP？** 解压到固定位置（如 `~/plugins/dsh-retrace`），
-> 然后执行 `dsh plugin --profile desktop add ~/plugins/dsh-retrace`；或按下面步骤，
-> 把依赖行指向该文件夹：`"dsh-retrace": "file:~/plugins/dsh-retrace"`。
+> **下载了 ZIP？** 解压到固定位置（如 `~/plugins/dsh-simple-chat-edit`），
+> 然后执行 `dsh plugin --profile desktop add ~/plugins/dsh-simple-chat-edit`；或按下面步骤，
+> 把依赖行指向该文件夹：`"dsh-simple-chat-edit": "file:~/plugins/dsh-simple-chat-edit"`。
 
 1. 打开 profile 清单（默认位置：DSH Desktop 为 `<插件数据家>/profiles/desktop`，
    独立 Web 为 `<插件数据家>/profiles/web` —— 插件数据家在设了 `$DSH_HOME` 时就是它，
@@ -137,21 +137,21 @@ dsh plugin --profile <name> add dsh-retrace
    ```json
    {
      "dependencies": {
-       "dsh-retrace": "^0.4.167"
+       "dsh-simple-chat-edit": "^0.4.167"
      },
      "dsh": {
        "profile": {
          "bundles": [
            "@deepseek-ai/dsh-base",
            "@deepseek-ai/dsh-web-app",
-           "dsh-retrace"
+           "dsh-simple-chat-edit"
          ]
        }
      }
    }
    ```
 
-   （保留 profile 原有条目，只需新增 `dsh-retrace` 这两处。）
+   （保留 profile 原有条目，只需新增 `dsh-simple-chat-edit` 这两处。）
 
 2. 在 profile 目录里安装：
 
@@ -162,22 +162,22 @@ dsh plugin --profile <name> add dsh-retrace
 3. 重启 DSH Desktop / `dsh` 进程（见上文）。
 
 本地开发时，可以把依赖指向本地检出目录而不是注册表：
-`"dsh-retrace": "file:/路径/to/dsh-retrace"` —— 或者交给 `dsh`：
-`dsh plugin --profile <name> add /路径/to/dsh-retrace`。
+`"dsh-simple-chat-edit": "file:/路径/to/dsh-simple-chat-edit"` —— 或者交给 `dsh`：
+`dsh plugin --profile <name> add /路径/to/dsh-simple-chat-edit`。
 想要最新提交而不等发版时，用本包 `repository` 字段里的仓库地址加 git 依赖
-（pnpm 写法 `"dsh-retrace": "github:<owner>/dsh-retrace"`），放在同一个
+（pnpm 写法 `"dsh-simple-chat-edit": "github:<owner>/dsh-simple-chat-edit"`），放在同一个
 `dependencies` 块里，再 `pnpm install`。
 
 ### 3. npm 包 + 组合文件（经典方式）
 
 ```sh
-npm i dsh-retrace
+npm i dsh-simple-chat-edit
 ```
 
 在所使用的应用/部署的 `cordis.yml` 组合文件中加入一行普通插件条目：
 
 ```yaml
-- name: 'dsh-retrace'
+- name: 'dsh-simple-chat-edit'
 ```
 
 Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户端（组合变化时会自动
@@ -295,7 +295,7 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 
 ## 🔺 兼容性与升级须知
 
-`dsh-retrace` 是 **bundle 型插件**：它插进哪套宿主，就依赖那套宿主暴露的面。因此宿主
+`dsh-simple-chat-edit` 是 **bundle 型插件**：它插进哪套宿主，就依赖那套宿主暴露的面。因此宿主
 **移除**一个包或一个客户端服务时，**旧版插件即使一行没改也会坏** —— 而且症状通常是
 「起不来」，不是「某个功能看起来不对」。
 
@@ -306,7 +306,7 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 宿主升级偶尔会移除插件依赖的 API —— 这些是**宿主侧变化，不是插件缺陷**，一行一条：
 
 - 升级后开机循环/恢复界面 → 切到干净会话并重启 DSH（插件降级而非阻断）。
-- 版本/检查点面板为空 → `dsh plugin --profile <p> add dsh-retrace` 刷新 bundle。
+- 版本/检查点面板为空 → `dsh plugin --profile <p> add dsh-simple-chat-edit` 刷新 bundle。
 - 标题/重命名行为变化 → 插件**不改写会话标题**；历史版本留下的前缀可用 `restoreSessionTitles` 恢复原标题（只重命名、不碰会话内容）。
 - 依赖下限：`dsh-log-contract >= 0.3.18`。
 
@@ -315,7 +315,7 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 ### 升级
 
 ```bash
-dsh plugin --profile desktop add dsh-retrace@0.4.167
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.167
 # 然后重启 DSH —— 插件不会热重载
 ```
 
@@ -326,7 +326,7 @@ dsh plugin --profile desktop add dsh-retrace@0.4.167
 
 如果**升级后 App 起不来**：一个插件失败就能拖垮整棵树，所以**先恢复、再排查**：
 
-1. 把 `dsh-retrace` 从 profile 的 `dsh.profile.bundles` **和** `dependencies` 里删掉，重启，
+1. 把 `dsh-simple-chat-edit` 从 profile 的 `dsh.profile.bundles` **和** `dependencies` 里删掉，重启，
    确认能先进得来；
 2. 读宿主日志 —— macOS：`~/Library/Application Support/DSH Desktop/logs/host/dsh-<日期>.error.log`；
 3. `plugin tree failed to load` 是**宿主侧**；`renderer boot failed` 是**客户端侧**。
@@ -334,7 +334,7 @@ dsh plugin --profile desktop add dsh-retrace@0.4.167
 
 ### 版本固定建议
 
-请固定到确切版本（`dsh-retrace@0.4.167`），并让 `dsh-log-contract` 解析到 `>=0.3.18`。
+请固定到确切版本（`dsh-simple-chat-edit@0.4.167`），并让 `dsh-log-contract` 解析到 `>=0.3.18`。
 **不要在跨宿主升级时依赖 `^0.4` 这种范围**：这里的兼容性由**宿主的面**决定，光看 semver 不够。
 
 ---
@@ -419,7 +419,7 @@ npm pack --dry-run    # 校验发布文件清单
 
 收录于 [dsh-plugin topic](https://github.com/topics/dsh-plugin)。
 
-**Agent 业务层（生产级保证）** 的一部分——即 dsh-retrace 在 DeepSeek Harness 上实现的
+**Agent 业务层（生产级保证）** 的一部分——即 dsh-simple-chat-edit 在 DeepSeek Harness 上实现的
 那层框架无关的业务层定义。配套组件：
 
 - [**dsh-log-contract**](https://www.npmjs.com/package/dsh-log-contract) —— 业务层的
@@ -429,9 +429,9 @@ npm pack --dry-run    # 校验发布文件清单
 > **直接从 git 安装**（无需 npm registry —— 适合把本仓库链接丢给 AI，或想装最新提交）：
 >
 > ```sh
-> dsh plugin --profile desktop add github:<owner>/dsh-retrace
+> dsh plugin --profile desktop add github:<owner>/dsh-simple-chat-edit
 > # 或直接用 pnpm 装进 profile：
-> cd "$DSH_HOME/profiles/desktop" && pnpm add github:<owner>/dsh-retrace
+> cd "$DSH_HOME/profiles/desktop" && pnpm add github:<owner>/dsh-simple-chat-edit
 > ```
 >
 > `<owner>` 取本包 `repository` 字段里的 owner。然后照常重启 DSH Desktop，

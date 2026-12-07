@@ -1,5 +1,5 @@
 {
-  "name": "dsh-retrace",
+  "name": "dsh-simple-chat-edit",
   "description": "Retrace · 回溯 — Recall, edit-and-resend, regenerate, and conversation/artifact versioning (timeline, rollback, fork graph) for DeepSeek Harness — Web and Desktop",
   "version": "0.4.167",
   "packageManager": "pnpm@11.7.0",
@@ -68,7 +68,7 @@
       "version": "0.4.138"
     },
     "target": {
-      "package": "dsh-retrace",
+      "package": "dsh-simple-chat-edit",
       "version": "0.4.167",
       "host": ">=0.1.7-rc.2 <0.3.0-0 || >=0.2.2-0 <0.3.0-0"
     },
@@ -119,12 +119,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yamingmou/dsh-retrace.git"
+    "url": "git+https://github.com/Archmonger/dsh-simple-chat-edit.git"
   },
   "bugs": {
-    "url": "https://github.com/yamingmou/dsh-retrace/issues"
+    "url": "https://github.com/Archmonger/dsh-simple-chat-edit/issues"
   },
-  "homepage": "https://github.com/yamingmou/dsh-retrace#readme",
+  "homepage": "https://github.com/Archmonger/dsh-simple-chat-edit#readme",
   "devDependencies": {
     "esbuild": "^0.28.2",
     "vitest": "^4.1.11"

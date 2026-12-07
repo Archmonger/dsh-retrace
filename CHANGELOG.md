@@ -1,6 +1,6 @@
 # Changelog
 
-Notable, **user-visible** changes to `dsh-retrace`. Version numbers are the npm
+Notable, **user-visible** changes to `dsh-simple-chat-edit`. Version numbers are the npm
 package versions; dates are `YYYY-MM-DD`. Older entries are kept for history and
 condensed to what a user of the plugin can observe.
 
@@ -529,14 +529,14 @@ condensed to what a user of the plugin can observe.
 - 修复：投影单元 wire 契约缺 `stateSchema`/`wire` 导致版本数据从未进入推送帧（时间线无数据）；
   `ctx.subprocess` 未注入时 git 适配器不再抛错。
 
-## [0.3.0] — 品牌重塑为 dsh-retrace
+## [0.3.0] — 品牌重塑为 dsh-simple-chat-edit
 
-> 包名从 `dsh-message-editor` 迁移为 `dsh-retrace`：从「消息编辑插件」升维为「会话与产物
+> 包名从 `dsh-message-editor` 迁移为 `dsh-simple-chat-edit`：从「消息编辑插件」升维为「会话与产物
 > 版本化管理」的 Harness 增强插件。旧包冻结在 0.2.2。
 
 - 包名、插件 id、HTTP 路由（`/api/plugins/retrace`）、localStorage key、CSS 前缀同步改名；
   marker 前缀 `message-editor` → `retrace`，RPC 键 `messageEditor.*` → `retrace.*`。
-- 迁移：旧安装请改用 `dsh plugin --profile <name> add dsh-retrace` 并移除旧包，重启后生效。
+- 迁移：旧安装请改用 `dsh plugin --profile <name> add dsh-simple-chat-edit` 并移除旧包，重启后生效。
 
 ## [0.2.2] — 修复 Host 路由注册（以 dsh-message-editor 名义发布）
 

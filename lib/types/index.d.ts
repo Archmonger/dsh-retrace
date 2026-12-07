@@ -1,5 +1,5 @@
 /**
- * dsh-retrace type surface.
+ * dsh-simple-chat-edit type surface.
  * The runtime implementation is dependency-free plain ESM; these types describe
  * the public entry points for TypeScript consumers.
  */

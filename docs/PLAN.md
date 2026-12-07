@@ -4,7 +4,7 @@
 > 已发布能力见 [README](../README.md)；历史版本见 [VERSIONS](../VERSIONS.md) 与 [CHANGELOG](../CHANGELOG.md)；能力路线见 [ROADMAP](./ROADMAP.md)。
 
 ## 1. 当前定位（一句话）
-`dsh-retrace` 为 agent 会话提供**可回溯、可审计、可恢复**的运营能力：召回/编辑重发、检查点与产物快照、回滚、会话谱系标识，以及发布与安全闸门。
+`dsh-simple-chat-edit` 为 agent 会话提供**可回溯、可审计、可恢复**的运营能力：召回/编辑重发、检查点与产物快照、回滚、会话谱系标识，以及发布与安全闸门。
 
 ## 2. 近期（下一个版本）
 | 方向 | 内容 | 状态 |

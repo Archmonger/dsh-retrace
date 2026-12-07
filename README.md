@@ -1,14 +1,14 @@
 <div align="center">
 
-# 🧭 dsh-retrace
+# 🧭 dsh-simple-chat-edit
 
 **Recall · Resend (restart from here) · Regenerate**, plus **write-safe** in-conversation
 versioning — the **Agent business layer (production-grade guarantees)** for
 DeepSeek Harness.
 
-[![npm version](https://img.shields.io/npm/v/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
-[![License: MIT](https://img.shields.io/npm/l/dsh-retrace)](https://www.npmjs.com/package/dsh-retrace)
+[![npm version](https://img.shields.io/npm/v/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
+[![License: MIT](https://img.shields.io/npm/l/dsh-simple-chat-edit)](https://www.npmjs.com/package/dsh-simple-chat-edit)
 [![DSH plugin](https://img.shields.io/badge/DSH-plugin-4A90D9)](https://github.com/topics/dsh-plugin)
 
 **English** · [简体中文](./README.zh.md)
@@ -18,7 +18,7 @@ DeepSeek Harness.
 **Recall / resend / regenerate** — the three moves every conversation
 deserves. But rewinding is not just "delete a message": DeepSeek Harness stores
 conversations in an append-only event log, so a recall only rewinds the context
-while changed **artifact files stay changed**. dsh-retrace versions the
+while changed **artifact files stay changed**. dsh-simple-chat-edit versions the
 conversation **and its artifacts** together, and keeps **every new rewind legal** —
 it cannot dirty the log, and new markers create **no token-meter pairing debt**
 (two-segment atomic pairs land by construction).
@@ -35,21 +35,21 @@ it cannot dirty the log, and new markers create **no token-meter pairing debt**
 
 > Versions: [VERSIONS.md](./VERSIONS.md)
 
-> **0.4.167 is the current release** — install/pin `0.4.167` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-retrace@0.4.167` examples below apply to this release.
+> **0.4.167 is the current release** — install/pin `0.4.167` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.167` examples below apply to this release.
 
 ## ⚡ One-minute install
 
 > Requires DeepSeek Harness with the `dsh` CLI. **Restart DSH after install** (a running app does not hot-reload).
 
 ```sh
-dsh plugin --profile desktop add dsh-retrace    # DSH Desktop
-# or Web: dsh plugin --profile web add dsh-retrace
+dsh plugin --profile desktop add dsh-simple-chat-edit    # DSH Desktop
+# or Web: dsh plugin --profile web add dsh-simple-chat-edit
 # or from an unpacked checkout / ZIP:
-#   dsh plugin --profile desktop add ~/plugins/dsh-retrace
+#   dsh plugin --profile desktop add ~/plugins/dsh-simple-chat-edit
 ```
 
 **No command line?** Install the community plugin market once, then find
-**dsh-retrace** in **Settings → Plugin Market** and install it with one click:
+**dsh-simple-chat-edit** in **Settings → Plugin Market** and install it with one click:
 
 ```sh
 dsh plugin --profile desktop add dshmarket    # one time
@@ -122,14 +122,14 @@ The package declares a `dsh.bundle` manifest, so it installs through the officia
 plugin path into any profile:
 
 ```sh
-dsh plugin --profile <name> add dsh-retrace
+dsh plugin --profile <name> add dsh-simple-chat-edit
 ```
 
 > ⚠️ **Restart required.** The install writes the new files and re-renders the
 > profile composition, but a running app does **not** hot-reload bundles — quit
 > and reopen **DSH Desktop** (or restart the `dsh` process for a standalone Web
 > deployment) to load the plugin. To uninstall:
-> `dsh plugin --profile <name> remove dsh-retrace` (then restart again).
+> `dsh plugin --profile <name> remove dsh-simple-chat-edit` (then restart again).
 
 ### 2. Manual install (no `dsh` CLI)
 
@@ -137,10 +137,10 @@ The same result with plain file edits and `pnpm` — exactly the steps
 `dsh plugin add` performs for you:
 
 > **Downloaded this repo as a ZIP?** Unpack it somewhere stable (e.g.
-> `~/plugins/dsh-retrace`), then either
-> `dsh plugin --profile desktop add ~/plugins/dsh-retrace`, or follow the
+> `~/plugins/dsh-simple-chat-edit`), then either
+> `dsh plugin --profile desktop add ~/plugins/dsh-simple-chat-edit`, or follow the
 > steps below with the dependency line pointing at the folder:
-> `"dsh-retrace": "file:~/plugins/dsh-retrace"`.
+> `"dsh-simple-chat-edit": "file:~/plugins/dsh-simple-chat-edit"`.
 
 1. Open the profile manifest (defaults: `<plugin data home>/profiles/desktop`
    on DSH Desktop, `<plugin data home>/profiles/web` for standalone Web — where
@@ -153,14 +153,14 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```json
    {
      "dependencies": {
-       "dsh-retrace": "^0.4.167"
+       "dsh-simple-chat-edit": "^0.4.167"
      },
      "dsh": {
        "profile": {
          "bundles": [
            "@deepseek-ai/dsh-base",
            "@deepseek-ai/dsh-web-app",
-           "dsh-retrace"
+           "dsh-simple-chat-edit"
          ]
        }
      }
@@ -168,7 +168,7 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```
 
    (Keep whatever entries your profile already has; only add the two
-   `dsh-retrace` lines.)
+   `dsh-simple-chat-edit` lines.)
 
 2. Install inside the profile directory:
 
@@ -179,23 +179,23 @@ The same result with plain file edits and `pnpm` — exactly the steps
 3. Restart DSH Desktop / the `dsh` process (see above).
 
 For local development, point the dependency at a checkout instead of the
-registry: `"dsh-retrace": "file:/path/to/dsh-retrace"` — or let
-`dsh` do it: `dsh plugin --profile <name> add /path/to/dsh-retrace`.
+registry: `"dsh-simple-chat-edit": "file:/path/to/dsh-simple-chat-edit"` — or let
+`dsh` do it: `dsh plugin --profile <name> add /path/to/dsh-simple-chat-edit`.
 For the latest commit without a release, add a git dependency using the repository
 URL from this package's `repository` field (pnpm syntax
-`"dsh-retrace": "github:<owner>/dsh-retrace"`) in the same `dependencies` block,
+`"dsh-simple-chat-edit": "github:<owner>/dsh-simple-chat-edit"`) in the same `dependencies` block,
 then `pnpm install`.
 
 ### 3. npm package + composition (classic)
 
 ```sh
-npm i dsh-retrace
+npm i dsh-simple-chat-edit
 ```
 
 Add the package to the harness composition (`cordis.yml` of the app/deployment you use):
 
 ```yaml
-- name: 'dsh-retrace'
+- name: 'dsh-simple-chat-edit'
 ```
 
 The client half is picked up automatically from the package's `dsh.client` metadata and
@@ -332,7 +332,7 @@ described above.
 
 ## 🔺 Compatibility & upgrade notes
 
-`dsh-retrace` is a **bundle plugin**: it plugs into whatever host surface it is
+`dsh-simple-chat-edit` is a **bundle plugin**: it plugs into whatever host surface it is
 installed into. A host release that *removes* a package or a client service can
 therefore break an older plugin build even though nothing in that build changed —
 the symptom is usually a failed boot, not a wrong-looking feature.
@@ -345,7 +345,7 @@ Read it before filing an issue.
 The host occasionally removes APIs this plugin relied on. These are **host-side changes, not plugin defects** — symptoms and one-line fixes:
 
 - Boot loop / recovery screen after a host upgrade → switch to a clean session and restart DSH; the plugin falls back to degraded mode instead of blocking.
-- Version/checkpoint panels empty after an upgrade → run `dsh plugin --profile <p> add dsh-retrace` to refresh the bundle.
+- Version/checkpoint panels empty after an upgrade → run `dsh plugin --profile <p> add dsh-simple-chat-edit` to refresh the bundle.
 - Title/rename behaves differently → the plugin **does not touch conversation titles**; historical plugin prefixes can be cleaned with `restoreSessionTitles` (rename only).
 - Dependency floor: `dsh-log-contract >= 0.3.18`.
 
@@ -354,7 +354,7 @@ Historical details and exact error strings live in [CHANGELOG.md](./CHANGELOG.md
 ### Upgrading
 
 ```bash
-dsh plugin --profile desktop add dsh-retrace@0.4.167
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.167
 # then restart DSH — plugins are not hot-reloaded
 ```
 
@@ -369,7 +369,7 @@ accessors keep those paths working — this build does not drop older hosts.
 If the app **fails to boot after an upgrade**, a single failing plugin can take the
 whole tree down, so recover first and diagnose second:
 
-1. remove `dsh-retrace` from the profile's `dsh.profile.bundles` **and** its
+1. remove `dsh-simple-chat-edit` from the profile's `dsh.profile.bundles` **and** its
    `dependencies` entry, restart, and confirm you can get back in;
 2. read the host log —
    macOS: `~/Library/Application Support/DSH Desktop/logs/host/dsh-<date>.error.log`;
@@ -378,7 +378,7 @@ whole tree down, so recover first and diagnose second:
 
 ### Pinning
 
-Pin an exact plugin version (`dsh-retrace@0.4.167`) and let `dsh-log-contract` resolve to
+Pin an exact plugin version (`dsh-simple-chat-edit@0.4.167`) and let `dsh-log-contract` resolve to
 `>=0.3.18`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
 the **host surface**, not by semver alone.
 
@@ -496,7 +496,7 @@ tracker linked from this package's `repository`/`bugs` metadata.
 Listed on the [dsh-plugin topic](https://github.com/topics/dsh-plugin).
 
 Part of the **Agent business layer (production-grade guarantees)** — the
-framework-agnostic layer that dsh-retrace implements on DeepSeek Harness.
+framework-agnostic layer that dsh-simple-chat-edit implements on DeepSeek Harness.
 Companion components:
 
 - [**dsh-log-contract**](https://www.npmjs.com/package/dsh-log-contract) — the
@@ -508,9 +508,9 @@ Companion components:
 > hand this repo's link to an AI or want the latest commit):
 >
 > ```sh
-> dsh plugin --profile desktop add github:<owner>/dsh-retrace
+> dsh plugin --profile desktop add github:<owner>/dsh-simple-chat-edit
 > # or with pnpm directly into a profile:
-> cd "$DSH_HOME/profiles/desktop" && pnpm add github:<owner>/dsh-retrace
+> cd "$DSH_HOME/profiles/desktop" && pnpm add github:<owner>/dsh-simple-chat-edit
 > ```
 >
 > Substitute the owner from this package's `repository` field. Then restart DSH

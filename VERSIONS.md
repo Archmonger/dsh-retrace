@@ -5,7 +5,7 @@
 English: released versions (resolvable from npm) and unpublished entries.
 
 > 日期来源：npm 发布时间（UTC+8）；未发布版本取 CHANGELOG 日期（缺失为 —）。状态：已发布 / 未发布。
-> npm 发布状态**以 registry 为准**（`npm view dsh-retrace versions`）；本表只记录已核对的事实，核对日 2026-12-02（latest=0.4.161）。
+> npm 发布状态**以 registry 为准**（`npm view dsh-simple-chat-edit versions`）；本表只记录已核对的事实，核对日 2026-12-02（latest=0.4.161）。
 
 ## 版本登记表（npm 状态以 registry 为准）
 

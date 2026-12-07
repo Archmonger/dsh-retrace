@@ -19,11 +19,11 @@ headings below, and let `test/patch-provenance.test.js` + `scripts/check-compat-
 be the drift check instead of a manual review.
 
 ## basedOn
-- package: `dsh-retrace (upstream base)`
+- package: `dsh-simple-chat-edit (upstream base)`
 - version: `0.4.138`
 
 ## target
-- package: `dsh-retrace`
+- package: `dsh-simple-chat-edit`
 - version: `0.4.167`
 - host: `>=0.1.7-rc.2 <0.3.0-0 || >=0.2.2-0 <0.3.0-0` (mirrors `dsh.compatibility.dsh`)
 
