@@ -203,19 +203,12 @@ bundled into the Web client (a client-module rebuild happens automatically when 
 composition changes). The Host half registers the same-origin HTTP route
 `/api/plugins/retrace/*` for the browser UI.
 
-### 4. Dynamic plugin (current session — no install, no rebuild)
+### 4. Dynamic plugin entries
 
-Use the **dynamic** entries shipped in the package. In the session where you want the
-feature:
-
-1. Open the plugin editor and define a new plugin from `lib/dynamic-host.js`
-   (Host half) and `lib/dynamic-client.js` (Client half).
-2. Approve and run the Client half.
-3. Done — hover any assistant reply, or any user message, and use ↩ / ✎ / ↻.
-
-The dynamic host registers the same operations behind the package-private
-`harness.handle` RPC (`retrace.recall` / `retrace.editAndResend` /
-`retrace.regenerate`).
+This fork ships only the runtime halves (`lib/index.js` + `lib/client.bundle.js`).
+The generated dynamic entries (`lib/dynamic-*.js`) and their generator were removed
+during the hard fork: the published bundle is the only supported delivery path, so
+install the package into a profile (section 2) or let hot reload pick up the bundle.
 
 ### 5. Requirements
 
@@ -391,7 +384,7 @@ the **host surface**, not by semver alone.
 | **Node.js** | `>=20.0.0` (see `package.json#engines`) |
 | **DSH** | `>=0.1.5 <0.3.0` (see `package.json#dsh.compatibility`); desktop and web modes supported |
 | **Runtime files** | All files needed at runtime are **committed** in this repository and declared in `package.json#files` (`lib/**`, `cordis.patch.yml`, `README*.md`, `HUMANS.txt`, `LICENSE`) |
-| **Build output** | Build output is committed (`lib/client.bundle.js`, `lib/dynamic-client.js`, `lib/dynamic-host.js`) and reproducible in-repo: `pnpm i && pnpm build` (`scripts/generate-dynamic.mjs`, `scripts/build-client.mjs`) |
+| **Build output** | Build output is committed (`lib/client.bundle.js`) and reproducible in-repo: `pnpm i && pnpm build` (`scripts/build-client.mjs`) |
 | **Runtime dependencies** | `dsh-log-contract` (log-contract validation), `zod` (argument validation). No post-install scripts, no network access, no additional code download |
 | **Peer dependencies** | `@deepseek-ai/cordis` and DSH client packages (provided by DSH itself, not bundled or redistributed here) |
 | **Permissions / external services** | Reads and writes only the local DSH session data directory and session logs. No external services, no telemetry, no data upload |
@@ -460,31 +453,21 @@ lib/index.js           # published Host: harness RPC + HTTP route
 lib/client.js          # client SOURCE (React via import; pluggable transport)
 lib/client.bundle.js   # BUILT client bundle — the self-registering loader entry
                        # (`window.__ModuleLoader__.load`) served by client-modules
-lib/dynamic-host.js    # GENERATED dynamic Host half (from lib/host-core.js)
-lib/dynamic-client.js  # GENERATED dynamic Client half (from lib/client.js)
 scripts/build-client.mjs      # bundle lib/client.js → lib/client.bundle.js
-scripts/generate-dynamic.mjs  # generate both dynamic entries from the canonical sources
-scripts/check-dynamic.mjs     # syntax-check the dynamic entries (function bodies)
-test/                 # vitest suite: host-core ops + generated-entry smoke tests
 .github/workflows/    # CI (syntax + build-sync + tests) and npm publish (v* tags)
 cordis.patch.yml      # dsh.bundle profile patch layer
 ```
 
 ```sh
-pnpm install          # install dev dependencies (vitest, esbuild); Node >= 22.13
+pnpm install          # install dev dependencies (esbuild); Node >= 22.13
 pnpm check            # syntax-check sources AND the generated dynamic entries
 pnpm build            # regenerate lib/dynamic-*.js + lib/client.bundle.js
-pnpm test             # run the unit tests
 npm pack --dry-run    # verify the published file list
 ```
 
-> ⚠️ **Generated files.** `lib/dynamic-host.js`, `lib/dynamic-client.js` and
-> `lib/client.bundle.js` are built artifacts generated from `lib/host-core.js`
-> and `lib/client.js` — never edit them by hand. CI fails when a committed
-> artifact is stale (`git diff --exit-code`), so run `pnpm build` before
-> committing. The dynamic client reuses the same client source as the published
-> one and only swaps the transport (`host.call` vs the HTTP route) via
-> `__setMessageEditorWire`.
+> ⚠️ **Generated files.** `lib/client.bundle.js` is a built artifact generated
+> from `lib/client.js` — never edit it by hand. Run `pnpm build` before
+> committing; CI fails when a committed artifact is stale (`git diff --exit-code`).
 
 PRs and issues are welcome — use the issue
 tracker linked from this package's `repository`/`bugs` metadata.

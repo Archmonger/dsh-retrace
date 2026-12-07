@@ -183,17 +183,11 @@ npm i dsh-simple-chat-edit
 Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户端（组合变化时会自动
 重建客户端模块）；Host 半区为浏览器 UI 注册同源 HTTP 路由 `/api/plugins/retrace/*`。
 
-### 4. 动态插件（当前会话，免安装、免重建）
+### 4. 动态插件入口
 
-包内提供了两个自包含的动态入口：
-
-1. 打开插件编辑界面，用 `lib/dynamic-host.js`（Host 半区）和
-   `lib/dynamic-client.js`（Client 半区）新建插件；
-2. 批准并运行 Client 半区；
-3. 完成 —— 悬停任意助手回复或用户消息，即可使用 ↩ / ✎ / ↻。
-
-动态 Host 通过 `harness.handle` 注册同一组操作
-（`retrace.recall` / `retrace.editAndResend` / `retrace.regenerate`）。
+本 fork 只发布运行时半区（`lib/index.js` + `lib/client.bundle.js`）。硬分叉时删除了
+生成的动态入口（`lib/dynamic-*.js`）及其生成器：发布包是唯一的交付路径，因此请按第 2 节
+把包装进 profile，或让热重载直接拾取新的 bundle。
 
 ### 5. 依赖与权限
 
@@ -385,30 +379,21 @@ lib/index.js           # 发布版 Host：harness RPC + HTTP 路由
 lib/client.js          # Client 源码（import React；传输层可插拔）
 lib/client.bundle.js   # 构建产物 —— 自注册 loader entry
                        # （`window.__ModuleLoader__.load`），由 client-modules 提供
-lib/dynamic-host.js    # 生成的动态 Host 半区（源自 lib/host-core.js）
-lib/dynamic-client.js  # 生成的动态 Client 半区（源自 lib/client.js）
 scripts/build-client.mjs      # 打包 lib/client.js → lib/client.bundle.js
-scripts/generate-dynamic.mjs  # 从权威源生成两个动态入口
-scripts/check-dynamic.mjs     # 语法检查动态入口（函数体形态）
-test/                 # vitest 套件：host-core 操作 + 生成产物冒烟测试
 .github/workflows/    # CI（语法 + 构建同步 + 测试）与 npm 发布（v* tag）
 cordis.patch.yml      # dsh.bundle profile patch 层
 ```
 
 ```sh
-pnpm install          # 安装开发依赖（vitest、esbuild）；需要 Node >= 22.13
-pnpm check            # 语法检查源码与生成的动态入口
-pnpm build            # 重新生成 lib/dynamic-*.js 与 lib/client.bundle.js
-pnpm test             # 运行单元测试
+pnpm install          # 安装开发依赖（esbuild）；需要 Node >= 22.13
+pnpm check            # 语法检查源码（client / index / host-core）
+pnpm build            # 重新生成 lib/client.bundle.js
 npm pack --dry-run    # 校验发布文件清单
 ```
 
-> ⚠️ **生成文件。** `lib/dynamic-host.js`、`lib/dynamic-client.js` 与
-> `lib/client.bundle.js` 是由 `lib/host-core.js` 和 `lib/client.js` 生成的构建
-> 产物 —— **请勿手改**。CI 会在构建产物与源码不同步时失败
-> （`git diff --exit-code`），因此提交前记得执行 `pnpm build`。动态 Client 与
-> 发布版共用同一份 client 源码，仅通过 `__setMessageEditorWire` 切换传输层
-> （`host.call` vs HTTP 路由）。
+> ⚠️ **生成文件。** `lib/client.bundle.js` 是由 `lib/client.js` 生成的构建产物
+> —— **请勿手改**。CI 会在构建产物与源码不同步时失败（`git diff --exit-code`），
+> 因此提交前记得执行 `pnpm build`。
 
 欢迎提交 PR 与 issue —— 问题追踪入口见本包
 `repository`/`bugs` 元数据里的链接。
@@ -482,7 +467,7 @@ retrace lineage <session>                      # 会话 parent 链谱系
 | **Node.js** | `>=20.0.0`（见 `package.json#engines`） |
 | **DSH** | `>=0.1.5 <0.3.0`（见 `package.json#dsh.compatibility`；桌面与 Web 两种模式均支持） |
 | **运行所需文件** | 运行时所需文件**全部随仓库提交**并在 `package.json#files` 声明（`lib/**`、`cordis.patch.yml`、README 等） |
-| **构建产物** | 运行所需构建产物**随包提交**（`lib/client.bundle.js`、`lib/dynamic-client.js`、`lib/dynamic-host.js`）；仓库内可复现：`pnpm i && pnpm build`（生成器 `scripts/generate-dynamic.mjs`、`scripts/build-client.mjs`） |
+| **构建产物** | 运行所需构建产物**随包提交**（`lib/client.bundle.js`）；仓库内可复现：`pnpm i && pnpm build`（`scripts/build-client.mjs`） |
 | **运行时依赖** | `dsh-log-contract`（日志契约校验）、`zod`（参数校验）；**不联网、不下载额外代码** |
 | **宿主依赖（peer）** | `@deepseek-ai/cordis` 与若干 `@deepseek-ai/dsh-*` 客户端包（由 DSH 提供，不由本插件分发） |
 | **权限 / 外部服务** | 只读写本机会话数据目录与会话日志；**不访问外部服务、不上报数据**；不改动 DSH 安装目录之外的系统路径 |

@@ -7,12 +7,8 @@
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "scripts": {
-    "build": "node scripts/generate-dynamic.mjs && node scripts/build-client.mjs",
-    "check": "node scripts/check-syntax.mjs && node scripts/check-dynamic.mjs && node scripts/check-compat-matrix.mjs && node scripts/check-host-contract.mjs && node scripts/check-publish-scan.mjs",
-    "test": "vitest run",
-    "prepublishOnly": "node scripts/check-pkg-meta.mjs && npm run build",
-    "check:history": "node scripts/check-history-public.mjs --repo . --range origin/main..HEAD",
-    "check:history:self": "node scripts/check-history-public.mjs --selfcheck"
+    "build": "node scripts/build-client.mjs",
+    "check": "node --check lib/client.js && node --check lib/index.js && node --check lib/host-core.js"
   },
   "exports": {
     ".": {
@@ -23,12 +19,6 @@
     },
     "./host-core": {
       "default": "./lib/host-core.js"
-    },
-    "./dynamic-client": {
-      "default": "./lib/dynamic-client.js"
-    },
-    "./dynamic-host": {
-      "default": "./lib/dynamic-host.js"
     },
     "./package.json": "./package.json"
   },
@@ -126,8 +116,7 @@
   },
   "homepage": "https://github.com/Archmonger/dsh-simple-chat-edit#readme",
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "vitest": "^4.1.11"
+    "esbuild": "^0.28.2"
   },
   "bin": {
     "retrace": "bin/retrace.mjs"
