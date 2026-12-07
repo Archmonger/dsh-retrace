@@ -91,7 +91,7 @@ Full steps in [📦 Installation](#-installation).
 
 | **✎ Edit in place** | pencil in the row under any user message | The bubble becomes an edit field; the version ring `‹ n/m ›` shows which edit of that message you are looking at. Submitting stops the in-flight reply first (setting, on by default) and restarts the conversation from that message. |
 | **🗑 Delete message** | trash in the row under any user message, or in an assistant reply's tail | A confirmation dialog offers **Cancel** / **Only this message** / **Delete history from here**. Irreversible by design: the deleted range leaves the model context for good. |
-| **✎ Edit a reply** | pencil in an assistant reply's tail | Rewrites the reply's **text and reasoning** retroactively and lets you **remove any element** — every element (text, reasoning, image, tool call) carries a keep checkbox, with **Select all / Unselect all** at the top. Tool calls can be removed but never rewritten. The log and the model context stay untouched; "Restore original" undoes the edit. |
+| **✎ Edit a reply** | pencil in an assistant reply's tail | Rewrites the reply's **text and reasoning** and lets you **remove any element** — every element (text, reasoning, image, tool call) carries a keep checkbox, with **Select all / Unselect all** at the top. Tool calls can be removed but never rewritten. Saving is a **real rewrite**: the host re-carries the turn's original prompt verbatim and appends the edited reply, so the old reply and every step of that turn leave the model context. There is no "Restore original" — use a checkpoint in **Edit History** to go back. |
 
 ### Undoing a recall
 
