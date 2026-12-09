@@ -46,7 +46,7 @@ can never break the conversation).
 
 > Versions: [VERSIONS.md](./VERSIONS.md)
 
-> **0.4.178 is the current release** — install/pin `0.4.178` (published on npm; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.178` examples below apply to this release.
+> **0.4.179 is the current release** — install/pin `0.4.179` (published on npm; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.179` examples below apply to this release.
 
 ## ⚡ One-minute install
 
@@ -168,7 +168,7 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```json
    {
      "dependencies": {
-       "dsh-simple-chat-edit": "^0.4.178"
+       "dsh-simple-chat-edit": "^0.4.179"
      },
      "dsh": {
        "profile": {
@@ -339,7 +339,7 @@ Historical details and exact error strings live in [CHANGELOG.md](./CHANGELOG.md
 ### Upgrading
 
 ```bash
-dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.178
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.179
 # then restart DSH — plugins are not hot-reloaded
 ```
 
@@ -363,7 +363,7 @@ whole tree down, so recover first and diagnose second:
 
 ### Pinning
 
-Pin an exact plugin version (`dsh-simple-chat-edit@0.4.178`) and let `dsh-log-contract` resolve to
+Pin an exact plugin version (`dsh-simple-chat-edit@0.4.179`) and let `dsh-log-contract` resolve to
 `>=0.3.18`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
 the **host surface**, not by semver alone.
 
