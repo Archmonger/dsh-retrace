@@ -5,12 +5,14 @@
 English: released versions (resolvable from npm) and unpublished entries.
 
 > 日期来源：npm 发布时间（UTC+8）；未发布版本取 CHANGELOG 日期（缺失为 —）。状态：已发布 / 未发布。
-> npm 发布状态**以 registry 为准**（`npm view dsh-simple-chat-edit versions`）；本表只记录已核对的事实，核对日 2026-12-02（latest=0.4.161）。
+> npm 发布状态**以 registry 为准**（`npm view dsh-simple-chat-edit versions`）；本表只记录已核对的事实，核对日 2026-12-08（registry 现存 latest=0.4.177；更早版本已不在 registry，历史行保留备查）。
 
 ## 版本登记表（npm 状态以 registry 为准）
 
 | 版本 | 发布日期（UTC+8） | 状态 | 说明 |
 |---|---|---|---|
+| 0.4.178 | — | 待发 npm | 「撤回/recall」术语退场，统一为「删除/delete」（界面+文案+文档）；清理死文案；README/VERSIONS 更正 |
+| 0.4.177 | 2026-12-08 | 已发 | 编辑框与气泡像素级一致；长文本自动增高、无内部滚动条 |
 | 0.4.176 | — | 未发布 | 容量预检改用真实计量（tokenMeter 实测值优先，估算改为逐条消息 + 官方计价） |
 | 0.4.175 | — | 未发布 | 版本环计数修正：只有真正被编辑并重发的消息显示版本环，不再给其后每条消息凭空 +1 |
 | 0.4.174 | — | 未发布 | 编辑/回复重写前的容量预检：留下的历史超出模型窗口时先确认，不再硬发超大请求 |

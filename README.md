@@ -15,9 +15,9 @@ for DeepSeek Harness.
 
 </div>
 
-**Recall / resend / regenerate** — the three moves every conversation
+**Delete / resend / regenerate** — the three moves every conversation
 deserves. But rewinding is not just "delete a message": DeepSeek Harness stores
-conversations in an append-only event log, so a recall only rewinds the context
+conversations in an append-only event log, so a delete only rewinds the context
 while changed **artifact files stay changed**. dsh-simple-chat-edit versions the
 conversation **and its artifacts** together, and keeps **every new rewind legal** —
 it cannot dirty the log, and new markers create **no token-meter pairing debt**
@@ -46,7 +46,7 @@ can never break the conversation).
 
 > Versions: [VERSIONS.md](./VERSIONS.md)
 
-> **0.4.168 is the current release** — install/pin `0.4.168` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.168` examples below apply to this release.
+> **0.4.178 is the current release** — install/pin `0.4.178` (published on npm; see [VERSIONS.md](./VERSIONS.md)). The `dsh-simple-chat-edit@0.4.178` examples below apply to this release.
 
 ## ⚡ One-minute install
 
@@ -85,7 +85,7 @@ Full steps in [📦 Installation](#-installation).
 
 | Action | Where | What happens |
 | --- | --- | --- |
-| **↩ Recall** | hover any assistant reply, or the row under any user message | Opens a **confirmation first** (destructive: this message and everything after it leaves the conversation). On confirm, if a turn is still running the plugin **pauses it first** through the official stop entry and waits (bounded); if the pause fails or times out the recall still continues, with a visible notice. The whole exchange round (the input **and** the agent's output, tool rows included) is then removed from both the model context and the conversation view; the input text is echoed into the composer so you can re-ask or re-edit immediately. A transient notice marks the rewind and disappears once you keep typing. |
+| **🗑 Delete** | hover any assistant reply, or the row under any user message | Opens a **confirmation first** (destructive: this message and everything after it leaves the conversation). On confirm, if a turn is still running the plugin **pauses it first** through the official stop entry and waits (bounded); if the pause fails or times out the delete still continues, with a visible notice. The whole exchange round (the input **and** the agent's output, tool rows included) is then removed from both the model context and the conversation view; the input text is echoed into the composer so you can re-ask or re-edit immediately. A transient notice marks the rewind and disappears once you keep typing. |
 | **✎ Resend (restart from here)** | row under any user message | The primary meaning is **restart from this message**: this round and everything after it is rewound and the new text is re-sent, so the conversation continues on a new timeline branch. If that range is refused by the guard (too large to rewrite in place), the error offers a fallback action — **Change this text only (keep what follows)**. A collapsed **"original input"** reference sits right under the new message — click to expand, configurable off. |
 | **↻ Regenerate** | hover any assistant reply | The reply (and everything after it) is rewound and hidden, then the original prompt is re-sent so the agent answers again. |
 
@@ -93,12 +93,12 @@ Full steps in [📦 Installation](#-installation).
 | **🗑 Delete message** | trash in the row under any user message, or in an assistant reply's tail | A confirmation dialog offers **Cancel** / **Only this message** / **Delete history from here**. Irreversible by design: the deleted range leaves the model context for good. |
 | **✎ Edit a reply** | pencil in an assistant reply's tail | Lists **every block of the turn** — each step's reasoning, text, images and tool calls — so you can **remove any element**; every element carries a keep checkbox, with **Select all / Unselect all** at the top. Text and reasoning can be rewritten. Tool calls can be removed but never rewritten. Saving is a **real rewrite**: the host re-carries the turn's original prompt verbatim and appends the edited reply, so the old reply and every step of that turn leave the model context. There is no "Restore original" — use a checkpoint in **Edit History** to go back. |
 
-### Undoing a recall
+### Undoing a delete
 
 | Action | Scope | What happens |
 | --- | --- | --- |
-| ↺ **Restore display** | view only | Puts the rows hidden by that marker back into the conversation view. The log only grows, the model context is unchanged, and the recall trace stays. Available on the marker row. |
-| ⏪ **True restore** | log level | Neutralizes the two marker segments **in place** (sequence numbers are not renumbered), so the recalled range returns to the **model surface** and its edit / resend / recall actions work again. Requires an idle session that is not the one you are currently viewing; once it succeeds, switch away and reopen that session (or refresh the page) to see the restored content. Refusals are explained with a next step (session running / held by another process / already re-shadowed by a later marker / host does not provide the capability). |
+| ↺ **Restore display** | view only | Puts the rows hidden by that marker back into the conversation view. The log only grows, the model context is unchanged, and the delete trace stays. Available on the marker row. |
+| ⏪ **True restore** | log level | Neutralizes the two marker segments **in place** (sequence numbers are not renumbered), so the deleted range returns to the **model surface** and its edit / resend / delete actions work again. Requires an idle session that is not the one you are currently viewing; once it succeeds, switch away and reopen that session (or refresh the page) to see the restored content. Refusals are explained with a next step (session running / held by another process / already re-shadowed by a later marker / host does not provide the capability). |
 
 **Checkpoints & rollback (live in 0.4.x)** — every rewind is also recorded as a **checkpoint**:
 
@@ -122,7 +122,7 @@ Full steps in [📦 Installation](#-installation).
 
 **Why it's different** (the interaction layer — the guarantees above are the storage layer):
 
-- 🎯 **Whole-round recall** — removes the input *and* its output (tool rows included), not just a single bubble.
+- 🎯 **Whole-round delete** — removes the input *and* its output (tool rows included), not just a single bubble.
 - 🖥️ **Web + Desktop** — one plugin, both DeepSeek Harness surfaces.
 - 🧠 **View ⇄ context in sync** — the conversation view always reflects exactly what the agent sees.
 - ⚡ **Try in 30 seconds** — the dynamic form installs in your current session with no rebuild.
@@ -168,7 +168,7 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```json
    {
      "dependencies": {
-       "dsh-simple-chat-edit": "^0.4.168"
+       "dsh-simple-chat-edit": "^0.4.178"
      },
      "dsh": {
        "profile": {
@@ -254,7 +254,7 @@ All settings live on the plugin's **own page** — main menu → **Plugins** →
 | Setting | Default | Description |
 | --- | --- | --- |
 | **Stop ongoing chat after submitting an edit** | on | On: submitting an edit stops the in-flight reply first, then re-sends. Off: the edit is submitted immediately without waiting for the stop. |
-| **Edit history & artifact snapshots** | on | On: every recall/edit records a checkpoint (messages and touched files) powering the edit-history list and artifact rollback. Off: only rewinds context — no checkpoint records, no artifact tracking (lightest). |
+| **Edit history & artifact snapshots** | on | On: every delete/edit records a checkpoint (messages and touched files) powering the edit-history list and artifact rollback. Off: only rewinds context — no checkpoint records, no artifact tracking (lightest). |
 | **Git integration** | on | On: use git to record and roll back when the workspace is a repository (never auto-commits, never touches your branches); non-repo workspaces can enable git from the checkpoint view. Off: built-in snapshots under the plugin data home only — the plugin never touches the workspace git state; features are equivalent. |
 
 > **Retention is fixed and per conversation** — not a setting. Each
@@ -265,7 +265,7 @@ All settings live on the plugin's **own page** — main menu → **Plugins** →
 
 The toggles "hide shadowed messages per marker", "start a fresh conversation
 after editing", "Summarize old content with AI", "Exit confirmation (close
-guard)" and "Checkpoint retention limit" no longer exist: recall/resend/regenerate
+guard)" and "Checkpoint retention limit" no longer exist: delete/resend/regenerate
 always hide what they replaced, resend always means "restart from here", the
 plugin never calls an LLM for summaries, it never intercepts the page close, and
 retention is the fixed bound described above.
@@ -294,14 +294,14 @@ retention is the fixed bound described above.
    rewound `session.deriveMessages()`.
 3. **Client** (`lib/client.js`) registers:
    - a `user-actions` conversation node under every user message
-     (a resend/recall row with an inline editor); recall echoes the text into the
+     (a resend/delete row with an inline editor); delete echoes the text into the
      composer,
    - the `recall-marker` node renderer: a notice row that injects CSS hiding
      every shadowed message row from the flow (view and model context stay in
      sync), plus the optional original-input comparison block, the
      **Restore display** button and the **True restore** action,
    - the `retrace` entry in the `conversation.chat.assistant-actions`
-     strip (recall / regenerate),
+     strip (delete / regenerate),
    - the **Edit History** view and the plugin page under Plugins → dsh-simple-chat-edit.
 
 > Two different layers are at play: the **durable transcript** (append-only; old
@@ -339,7 +339,7 @@ Historical details and exact error strings live in [CHANGELOG.md](./CHANGELOG.md
 ### Upgrading
 
 ```bash
-dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.168
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.178
 # then restart DSH — plugins are not hot-reloaded
 ```
 
@@ -363,7 +363,7 @@ whole tree down, so recover first and diagnose second:
 
 ### Pinning
 
-Pin an exact plugin version (`dsh-simple-chat-edit@0.4.168`) and let `dsh-log-contract` resolve to
+Pin an exact plugin version (`dsh-simple-chat-edit@0.4.178`) and let `dsh-log-contract` resolve to
 `>=0.3.18`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
 the **host surface**, not by semver alone.
 
@@ -380,20 +380,20 @@ the **host surface**, not by semver alone.
 | **Runtime dependencies** | `dsh-log-contract` (log-contract validation), `zod` (argument validation). No post-install scripts, no network access, no additional code download |
 | **Peer dependencies** | `@deepseek-ai/cordis` and DSH client packages (provided by DSH itself, not bundled or redistributed here) |
 | **Permissions / external services** | Reads and writes only the local DSH session data directory and session logs. No external services, no telemetry, no data upload |
-| **Failure bounds** | Every write (recall / edit / restore / rollback) backs up outside the target file first, then performs frame-level verification and resurfacing checks. On any failure it aborts and leaves the original untouched; ambiguous cases are refused with an actionable message instead of degrading silently |
+| **Failure bounds** | Every write (delete / edit / restore / rollback) backs up outside the target file first, then performs frame-level verification and resurfacing checks. On any failure it aborts and leaves the original untouched; ambiguous cases are refused with an actionable message instead of degrading silently |
 | **Reversibility** | Each operation has a documented reversible path; local management scripts can roll back to the previous snapshot |
 
 ## ⚠️ Requirements & limitations
 
-- Only **user messages** can be re-sent from; recall works on user and assistant
-  messages. Tool results are shadowed along with the recalled range but are not
-  themselves recall targets.
-- A recall that targets a running turn **pauses it first** (official stop entry, bounded
-  wait). If the pause fails or times out, the recall continues and a notice tells you so.
+- Only **user messages** can be re-sent from; delete works on user and assistant
+  messages. Tool results are shadowed along with the deleted range but are not
+  themselves delete targets.
+- A delete that targets a running turn **pauses it first** (official stop entry, bounded
+  wait). If the pause fails or times out, the delete continues and a notice tells you so.
   True restore and rollback preview require an **idle** session; they are rejected
   otherwise.
-- Recall/resend operate on the **active model surface**: a message that was
-  already compacted away or previously recalled is rejected
+- Delete/resend operate on the **active model surface**: a message that was
+  already compacted away or previously deleted is rejected
   (`target-shadowed`), and a message whose write has not flushed yet is reported as
   `message-pending` ("still being generated") rather than being misreported as gone.
 - Regenerate re-sends only the **text** of the original prompt; prompts that
@@ -413,7 +413,7 @@ the **host surface**, not by semver alone.
 
 **What's in today (0.4.x):**
 
-- Recall / resend / regenerate, each written through a three-layer
+- Delete / resend / regenerate, each written through a three-layer
   **pre-write contract guard** and a safe-edit path (auto-stop the agent, temp-step
   markers) — new rewinds do not corrupt the log and add no `/compact` debt;
   **legacy single-segment markers** remain known debt (see the honest note above).

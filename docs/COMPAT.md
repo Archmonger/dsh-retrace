@@ -8,7 +8,7 @@
 | Boot loop / recovery screen after a host upgrade | host removed an API the plugin used at boot | open a clean session, restart DSH; plugin degrades instead of blocking |
 | Version/checkpoint list empty after upgrade | plugin data bundle not refreshed | `dsh plugin --profile <profile> add dsh-simple-chat-edit` |
 | Title/rename behaves differently | automatic title path guarded differently by the host | rename manually; automatic bootstrap is off by default |
-| Recall/edit reports a contract error | host tightened event shape rules | upgrade `dsh-log-contract` to >= 0.3.18 and retry |
+| Delete/edit reports a contract error | host tightened event shape rules | upgrade `dsh-log-contract` to >= 0.3.18 and retry |
 
 Exact error strings and historical details are kept in the project history (CHANGELOG), not in this table.
 
