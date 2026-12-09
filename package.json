@@ -1,14 +1,15 @@
 {
   "name": "dsh-simple-chat-edit",
   "description": "Simple chat edit — edit any message in place (pencil + version ring), delete a message, edit a reply, with write-safe in-conversation versioning for DeepSeek Harness",
-  "version": "0.4.179",
+  "version": "0.4.183",
   "packageManager": "pnpm@11.7.0",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "scripts": {
     "build": "node scripts/build-client.mjs",
-    "check": "node --check lib/client.js && node --check lib/index.js && node --check lib/host-core.js"
+    "check": "node --check lib/client.js && node --check lib/index.js && node --check lib/host-core.js",
+    "test": "node --test test/"
   },
   "exports": {
     ".": {
@@ -117,9 +118,6 @@
   "homepage": "https://github.com/Archmonger/dsh-simple-chat-edit#readme",
   "devDependencies": {
     "esbuild": "^0.28.2"
-  },
-  "bin": {
-    "retrace": "bin/retrace.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

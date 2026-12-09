@@ -11,6 +11,10 @@ English: released versions (resolvable from npm) and unpublished entries.
 
 | 版本 | 发布日期（UTC+8） | 状态 | 说明 |
 |---|---|---|---|
+| 0.4.183 | — | 未发 | 「编辑历史」改名「编辑管理」，新增工具调用审计与文件版本模态（补上已删除 CLI 的 index/query/extract/file-history/file-diff 能力） |
+| 0.4.182 | 2026-12-08 | 未发 | 移除遗留 `retrace` CLI（bin/retrace.mjs + lib/archaeology-cli.js + package.json bin 字段）并同步 ROADMAP/注释 |
+| 0.4.181 | 2026-12-08 | 未发 | 回档预览 / 撤销删除改为居中模态卡片：实色背景（bg-base）、520px 上限、内容内部滚动，不再铺满面板 |
+| 0.4.180 | 2026-12-08 | 未发 | forkmap 校验收录 delete kind：修复含删除会话读档点列表整体 500（撤销删除入口恢复可用） |
 | 0.4.179 | 2026-12-08 | 已发 | 大编辑二次确认文案精简：移除「会话日志仍保留，界面不再显示」括号说明（中英） |
 | 0.4.178 | 2026-12-08 | 已发 | 「撤回/recall」术语退场，统一为「删除/delete」（界面+文案+文档）；清理死文案；README/VERSIONS 更正 |
 | 0.4.177 | 2026-12-08 | 已发 | 编辑框与气泡像素级一致；长文本自动增高、无内部滚动条 |
