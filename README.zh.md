@@ -37,7 +37,7 @@
 
 > 版本索引：[VERSIONS.md](./VERSIONS.md)
 
-> **0.4.178 为当前版本**——安装/固定请用 `0.4.178`（已发布到 npm，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-simple-chat-edit@0.4.178` 示例适用于该版本。
+> **0.4.179 为当前版本**——安装/固定请用 `0.4.179`（已发布到 npm，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-simple-chat-edit@0.4.179` 示例适用于该版本。
 
 ## ⚡ 一分钟安装
 
@@ -148,7 +148,7 @@ dsh plugin --profile <name> add dsh-simple-chat-edit
    ```json
    {
      "dependencies": {
-       "dsh-simple-chat-edit": "^0.4.178"
+       "dsh-simple-chat-edit": "^0.4.179"
      },
      "dsh": {
        "profile": {
@@ -300,7 +300,7 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 ### 升级
 
 ```bash
-dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.178
+dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.179
 # 然后重启 DSH —— 插件不会热重载
 ```
 
@@ -319,7 +319,7 @@ dsh plugin --profile desktop add dsh-simple-chat-edit@0.4.178
 
 ### 版本固定建议
 
-请固定到确切版本（`dsh-simple-chat-edit@0.4.178`），并让 `dsh-log-contract` 解析到 `>=0.3.18`。
+请固定到确切版本（`dsh-simple-chat-edit@0.4.179`），并让 `dsh-log-contract` 解析到 `>=0.3.18`。
 **不要在跨宿主升级时依赖 `^0.4` 这种范围**：这里的兼容性由**宿主的面**决定，光看 semver 不够。
 
 ---
