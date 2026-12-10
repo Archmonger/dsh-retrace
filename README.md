@@ -139,6 +139,10 @@ The client half is picked up automatically from the package's `dsh.client` metad
 
 > Two different layers are at play: the **durable transcript** (append-only; old events are never rewritten or deleted) and the **model-visible surface** (rewound by an appended replacement event). So the old events stay in the log as an audit trail — but they are **synchronized out of both the model context and the visible conversation**, and the view always reflects what the agent actually sees. Persistence, projections and the transcript remain consistent because the plugin only appends valid, typed session events. (**Undo delete** — the host's `unshadow` log surgery — is the one operation that does edit the log, and it does so in place, without renumbering sequences.)
 
+## Listing
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information on that site.
+
 ## 🛠️ Development
 
 ```sh
