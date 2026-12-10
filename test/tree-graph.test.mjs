@@ -183,6 +183,51 @@ test('layoutTreeGraph survives a parent cycle without hanging', () => {
   assert.equal(layout.pos.size, 2)
 })
 
+test('REGRESSION root-edit: a root that is the true parent of a later-time node must not cycle/vanish', () => {
+  // User scenario: boundaries A(10) and B(20) were independent roots (spine A→B).
+  // Then the user edits the ROOT message, adding boundary C(30) whose discarded set
+  // contains B's seq ⇒ B becomes nested under C (boundaryTreeOf: parent(B)=C). C is
+  // itself a root (nothing discards C). Time order A<B<C.
+  // BUG (pre-fix): the spine links root C to its all-node predecessor B (C.layoutParent=B)
+  // while B's true parent is C (B.layoutParent=C) ⇒ a 2-cycle disconnected from the only
+  // real root A. layoutTreeGraph walks only from roots, so B and C get NO position and
+  // "poof" off the canvas.
+  const { buildTreeGraph, layoutTreeGraph } = loadBundle()
+  const records = [
+    { boundarySeq: 10, kind: 'edit', createdAt: 100, turn: 1 },
+    { boundarySeq: 20, kind: 'edit', createdAt: 200, turn: 2 },
+    { boundarySeq: 30, kind: 'edit', createdAt: 300, turn: 3 },
+  ]
+  const tree = new Map([
+    [10, { parent: null, children: [] }],
+    [20, { parent: 30, children: [] }],
+    [30, { parent: null, children: [20] }],
+  ])
+  const graph = buildTreeGraph({ records, tree, digests: new Map() })
+  const layout = layoutTreeGraph(graph.nodes)
+  // Every node MUST get a position — none may vanish.
+  assert.equal(layout.pos.size, 3, `all 3 nodes must be positioned, got ${layout.pos.size}`)
+  for (const seq of [10, 20, 30]) {
+    assert.ok(layout.pos.has(`s${seq}`), `s${seq} must have a position`)
+  }
+  // The layout parent graph must be acyclic: no node's layoutParentId may point to a
+  // node that is (transitively) its own descendant via the same links.
+  const bySeq = new Map(graph.nodes.map((n) => [n.seq, n]))
+  const seesCycle = () => {
+    for (const n of graph.nodes) {
+      const seen = new Set([n.seq])
+      let cur = n.layoutParentId
+      while (cur !== null && cur !== undefined) {
+        if (seen.has(cur)) return true
+        seen.add(cur)
+        cur = bySeq.get(cur)?.layoutParentId ?? null
+      }
+    }
+    return false
+  }
+  assert.equal(seesCycle(), false, 'layoutParentId graph must be acyclic')
+})
+
 test('treeEdgePath emits a vertical cubic bezier', () => {
   const { treeEdgePath } = loadBundle()
   assert.equal(treeEdgePath(0, 0, 10, 100), 'M0 0 C0 50, 10 50, 10 100')
