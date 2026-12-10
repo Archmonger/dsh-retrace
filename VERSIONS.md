@@ -11,6 +11,7 @@ English: released versions (resolvable from npm) and unpublished entries.
 
 | 版本 | 发布日期（UTC+8） | 状态 | 说明 |
 |---|---|---|---|
+| 0.4.188 | — | 未发 | 两条路由显式 `auth: 'required'`（宿主默认即 required，显式化防默认值变化）；新增 `engines.dsh`（与 `dsh.compatibility.dsh` 同范围），宿主准入不再依赖 peer 回退 |
 | 0.4.187 | — | 未发 | 中文注释全部英译（代码/字符串/正则未改，去注释后逐文件字节比对通过）；`client.bundle.js` 重建 |
 | 0.4.186 | — | 未发 | 改名 `dsh-simple-chat-edit`（存储域改 `simple_chat_edit`，修复 0.2.3 域名正则导致的加载失败）；编辑管理面板：Clean 按钮、去类型图标、去缩进线、行首复选框；编辑/重发保留原消息图片；清理 refill 残留 |
 | 0.4.183 | — | 未发 | 「编辑历史」改名「编辑管理」，新增工具调用审计与文件版本模态（补上已删除 CLI 的 index/query/extract/file-history/file-diff 能力） |
