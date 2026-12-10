@@ -6,6 +6,13 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.188] — 2026-12-10 · 路由显式要求鉴权，新增 `engines.dsh` 准入声明
+
+- 两条插件路由（`/api/plugins/simple-chat-edit/*` 与旧别名 `/api/plugins/retrace/*`）显式声明 `auth: 'required'`。宿主对 handler 路由本来就默认 `"required"`（`webserver.authPolicy` 的 `auth ?? "required"`，再经 `webserver/authorize` 钩子做同源校验 + 凭据认证），显式写出来是把准入写死、不依赖默认值；handler 自带的 loopback + 同源 Host/Origin 校验仍是第二层防线
+- `package.json` 新增 `engines.dsh`，范围与 `dsh.compatibility.dsh`、文档一致（`>=0.1.7-rc.2 <0.3.0-0 || >=0.2.2-0 <0.3.0-0`）。宿主准入从此以 `engines.dsh` 为准（它存在时 peerDependencies 不参与判定），不再由 peer 范围间接决定；0.1.7-rc.2 到 0.2.x 的既有支持不变，`0.3.0-0` 及更早于 `0.1.7-rc.2` 的版本会被拒
+- `dsh.compatibility.dsh` 只是元数据，不参与准入（app-boot 只读 `engines.dsh`，缺失时才回退到 `@deepseek-ai/dsh*` peers）
+- 含宿主侧代码，**需重启 DSH**（或插件开关）后生效；纯元数据部分无需重启
+
 ## [0.4.187] — 2026-12-09 · 代码注释全部改为英文
 
 - `lib/**` 下所有中文注释（JSDoc、行注释、行尾注释，以及 `client-css.js` 里注入的 CSS 注释）都翻译成英文；代码、标识符、字符串字面量、正则一律未动（已用去注释后的字节比对逐文件核验）

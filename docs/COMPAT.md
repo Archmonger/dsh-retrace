@@ -2,6 +2,7 @@
 
 > Consolidated host-compatibility notes. These describe **host-side changes**, not plugin defects.
 > Current contract: DSH `>=0.1.7-rc.2 <0.3.0-0 || >=0.2.2-0 <0.3.0-0`（0.1.7-rc.2 generation through the 0.2.2 line）, `dsh-log-contract ^0.3.18`（>=0.3.18 <0.4.0）, Node >= 20.
+> 同一范围也写进了 `engines.dsh`：宿主准入以它为准（`engines.dsh` 存在时 peerDependencies 不再参与判定），不再依赖 peer 回退。
 
 | Symptom | Cause (host-side) | What to do |
 |---|---|---|
