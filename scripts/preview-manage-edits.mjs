@@ -1,6 +1,6 @@
 // Static visual harness for the Manage Edits dialogs (audit + file versions).
 // Uses the REAL client CSS and mirrors the component DOM 1:1 so layout can be
-// reviewed without a running host. Output: /tmp/retrace-preview-*.html
+// reviewed without a running host. Output: /tmp/simple-chat-edit-preview-*.html
 import { writeFileSync } from 'node:fs'
 import { CSS } from '../lib/client-css.js'
 
@@ -116,9 +116,9 @@ const dialog = (title, closeLabel, body) => `
   </div>
 </div>`
 
-writeFileSync('/tmp/retrace-preview-audit.html', head('Audit') + `<div class="stage"><div class="scrim-static"></div>${dialog('Tool-call audit','Close',auditBody)}</div></body></html>`)
-writeFileSync('/tmp/retrace-preview-files.html', head('Files') + `<div class="stage"><div class="scrim-static"></div>${dialog('File versions','Close',filesBody)}</div></body></html>`)
-writeFileSync('/tmp/retrace-preview-head.html', head('Head') + `<div class="stage"><div class="dsh-rt-view" style="width:760px">
+writeFileSync('/tmp/simple-chat-edit-preview-audit.html', head('Audit') + `<div class="stage"><div class="scrim-static"></div>${dialog('Tool-call audit','Close',auditBody)}</div></body></html>`)
+writeFileSync('/tmp/simple-chat-edit-preview-files.html', head('Files') + `<div class="stage"><div class="scrim-static"></div>${dialog('File versions','Close',filesBody)}</div></body></html>`)
+writeFileSync('/tmp/simple-chat-edit-preview-head.html', head('Head') + `<div class="stage"><div class="dsh-rt-view" style="width:760px">
 <div class="dsh-rt-timeline-head"><span class="dsh-rt-timeline-title">Manage Edits</span><code class="dsh-rt-fork-badge-code">[c-1a2b]</code><button class="dsh-rt-chip">Audit</button><button class="dsh-rt-chip">Files</button><button class="dsh-rt-chip">Refresh</button></div>
 <div class="dsh-rt-view-intro"><span class="dsh-rt-intro-what">12 edits recorded · 12 shown</span><span class="dsh-rt-intro-order">newest first</span></div>
 <div class="dsh-rt-restore-tools"><input type="search" class="dsh-rt-search" placeholder="Search turns or text"><select class="dsh-rt-filter"><option>All kinds</option></select><span class="dsh-rt-filter-count">12/12</span><button class="dsh-rt-chip">Select all</button><select class="dsh-rt-filter"><option>JSON</option></select><button class="dsh-rt-chip dsh-rt-chip-danger" disabled>Export 0</button></div>

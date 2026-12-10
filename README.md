@@ -113,7 +113,7 @@ Add the package to the harness composition (`cordis.yml` of the app/deployment y
 - name: "dsh-simple-chat-edit"
 ```
 
-The client half is picked up automatically from the package's `dsh.client` metadata and bundled into the Web client (a client-module rebuild happens automatically when the composition changes). The Host half registers the same-origin HTTP route `/api/plugins/retrace/*` for the browser UI.
+The client half is picked up automatically from the package's `dsh.client` metadata and bundled into the Web client (a client-module rebuild happens automatically when the composition changes). The Host half registers the same-origin HTTP route `/api/plugins/simple-chat-edit/*` for the browser UI.
 
 ## 🧠 How it works
 
@@ -134,7 +134,7 @@ The client half is picked up automatically from the package's `dsh.client` metad
 3. **Client** (`lib/client.js`) registers:
     - a `user-actions` conversation node under every user message (a resend/delete row with an inline editor); delete echoes the text into the composer,
     - the `recall-marker` node renderer: a **pure hide-injection** row — it renders nothing visible and only injects CSS hiding every shadowed message row from the flow, so an edit/delete reads as if the conversation truly started from the fork point (view and model context stay in sync; the upstream plugin's visible marker notice UI is intentionally gone),
-    - the `retrace` entry in the `conversation.chat.assistant-actions` strip (delete / regenerate),
+    - the `simple-chat-edit` entry in the `conversation.chat.assistant-actions` strip (delete / regenerate),
     - the **Manage Edits** view and the plugin page under Plugins → dsh-simple-chat-edit.
 
 > Two different layers are at play: the **durable transcript** (append-only; old events are never rewritten or deleted) and the **model-visible surface** (rewound by an appended replacement event). So the old events stay in the log as an audit trail — but they are **synchronized out of both the model context and the visible conversation**, and the view always reflects what the agent actually sees. Persistence, projections and the transcript remain consistent because the plugin only appends valid, typed session events. (**Undo delete** — the host's `unshadow` log surgery — is the one operation that does edit the log, and it does so in place, without renumbering sequences.)

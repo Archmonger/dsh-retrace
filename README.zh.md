@@ -113,7 +113,7 @@ npm i dsh-simple-chat-edit
 - name: "dsh-simple-chat-edit"
 ```
 
-客户端半边由包内 `dsh.client` 元数据自动接管，并被打包进 Web client（composition 变化时 client-module 会自动重建）。宿主半边注册同源 HTTP 路由 `/api/plugins/retrace/*` 供浏览器 UI 使用。
+客户端半边由包内 `dsh.client` 元数据自动接管，并被打包进 Web client（composition 变化时 client-module 会自动重建）。宿主半边注册同源 HTTP 路由 `/api/plugins/simple-chat-edit/*` 供浏览器 UI 使用。
 
 ## 🧠 工作原理
 
@@ -134,7 +134,7 @@ npm i dsh-simple-chat-edit
 3. **客户端**（`lib/client.js`）注册：
     - 每条用户消息下方的 `user-actions` 会话节点（重发/删除行，内联编辑器）；删除会把文本回填输入框，
     - `recall-marker` 节点渲染器：一个**纯隐藏注入**行——它自身不渲染任何可见内容，只注入 CSS 把被遮蔽的消息行从消息流里隐藏，让编辑/删除看起来对话真的从分叉点重新开始（视图与模型上下文保持同步；上游插件的可见 marker 提示 UI 是有意去掉的），
-    - `conversation.chat.assistant-actions` 条里的 `retrace` 入口（删除 / 重新生成），
+    - `conversation.chat.assistant-actions` 条里的 `simple-chat-edit` 入口（删除 / 重新生成），
     - **编辑管理**视图，以及 Plugins → dsh-simple-chat-edit 下的插件页。
 
 > 这里有两个不同的层在起作用：**持久转录**（append-only；旧事件永不被改写或删除）与**模型可见 surface**（由追加的 replacement 事件回退）。所以旧事件仍留在日志里作为审计痕迹——但它们被**同步地从模型上下文与可见会话中移出**，视图永远反映 agent 实际所见。持久化、投影与转录保持一致，因为插件只追加合法、有类型的会话事件。（**撤销删除**——宿主的 `unshadow` 日志手术——是唯一会编辑日志的操作，而且它原位修改、不重编号序列。）

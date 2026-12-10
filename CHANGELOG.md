@@ -6,6 +6,20 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.186] — 2026-12-09 · 改名 `dsh-simple-chat-edit`，编辑管理面板四项修正，编辑保留图片
+
+- **改名**：包名/仓库/插件 id 统一为 `dsh-simple-chat-edit`（旧 `retrace` 标识仍作为兼容入口保留）；宿主路由改注册 `/api/plugins/simple-chat-edit/*`，客户端遇到 404 自动回退旧 `/api/plugins/retrace`
+- **修复「组件未运行」**：存储域从 `simple-chat-edit` 改为 `simple_chat_edit`——DSH 0.2.3 的 `defineDomain` 只接受 `/^[a-z][a-z0-9_]*$/`，带连字符的名字在 import 阶段就抛错，整个插件加载失败
+- **编辑管理面板**：
+  - 头部新增 **Clean** 按钮：把会话标题里残留的旧前缀清掉（只改标题，不动会话内容）
+  - 版本行去掉「类型」图标，只留动作/轮次/时间等文字
+  - 去掉版本行左侧的缩进参考线（`│`）
+  - 每个版本行左侧加复选框：垂直居中、始终可见（动作按钮仍是悬停才出现），支持全选
+- **编辑/重发保留图片**：`editAndResend` 把原消息的图片块一并交给宿主，`resendMessage` 按官方 user 消息形状重建 `{type:'image', attachment}`——编辑带图消息后图片不再丢
+- **清理**：删除已移除的 recall-refill 子系统残留（`setRefillNotice` 悬空引用、未使用的 `action.recallTextUnavailable` 文案、补回 `recallImageBlocks` 定义）
+- 注意：含宿主侧代码，**需重启 DSH**（或插件开关）后生效；纯前端部分刷新页面即可
+
+
 ## [0.4.183] — 2026-12-09 · 「编辑历史」改名「编辑管理」，考古能力搬进面板
 
 - **页签改名**：`编辑历史` → `编辑管理`（中英文文案同步：读档点空态、检查点标题、渲染错误标题、删除/大编辑提示里的页签名）
