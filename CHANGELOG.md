@@ -6,6 +6,12 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.187] — 2026-12-09 · 代码注释全部改为英文
+
+- `lib/**` 下所有中文注释（JSDoc、行注释、行尾注释，以及 `client-css.js` 里注入的 CSS 注释）都翻译成英文；代码、标识符、字符串字面量、正则一律未动（已用去注释后的字节比对逐文件核验）
+- 仍然保留中文的地方只有运行期文案（日志、错误提示、`zh-CN` 本地化文案）和两处中文正则/文档文件名引用——它们属于字符串，不是注释
+- `lib/client.bundle.js` 重新构建（217526 → 215133 字节，减少的正是被去掉的中文注释）
+
 ## [0.4.186] — 2026-12-09 · 改名 `dsh-simple-chat-edit`，编辑管理面板四项修正，编辑保留图片
 
 - **改名**：包名/仓库/插件 id 统一为 `dsh-simple-chat-edit`（旧 `retrace` 标识仍作为兼容入口保留）；宿主路由改注册 `/api/plugins/simple-chat-edit/*`，客户端遇到 404 自动回退旧 `/api/plugins/retrace`
