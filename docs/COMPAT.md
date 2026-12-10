@@ -1,8 +1,8 @@
 # Compatibility notes
 
 > Consolidated host-compatibility notes. These describe **host-side changes**, not plugin defects.
-> Current contract: DSH `>=0.1.7-rc.2 <0.3.0-0 || >=0.2.2-0 <0.3.0-0`（0.1.7-rc.2 generation through the 0.2.2 line）, `dsh-log-contract ^0.3.18`（>=0.3.18 <0.4.0）, Node >= 20.
-> 同一范围也写进了 `engines.dsh`：宿主准入以它为准（`engines.dsh` 存在时 peerDependencies 不再参与判定），不再依赖 peer 回退。
+> Current contract: DSH `>=0.2.2-rc.2 <0.3.0-0`（the 0.2.2 line onward）, `dsh-log-contract ^0.3.18`（>=0.3.18 <0.4.0）, Node >= 20.
+> 该范围同时写进 `engines.dsh`：宿主准入以它为准（`engines.dsh` 存在时 peerDependencies 不再参与判定）。0.1.7-rc.2 一代不再被准入——那一代没有 `auth` 准入控制，插件的 HTTP 路由会退化成仅 loopback 校验，存在 CSRF 面；代码路径仍在（被强制安装时优雅降级），但默认拒绝。
 
 | Symptom | Cause (host-side) | What to do |
 |---|---|---|

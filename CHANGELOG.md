@@ -6,6 +6,14 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.189] — 2026-12-10 · 首发检查：准入收紧到 `>=0.2.2-rc.2`，README 收录授权
+
+- `engines.dsh` 收紧为 `>=0.2.2-rc.2 <0.3.0-0`：0.1.7-rc.2 一代没有 `auth` 准入控制，插件的 HTTP 路由在那里只剩 loopback 校验（CSRF 面），因此不再准入；`dsh.compatibility.dsh` 与 `dshDesktopPatch.target.host` 同步为同一范围
+- README / README.zh 增加 DSH Plugin 收录授权声明（链接 https://dsh-plugin.org/），安装命令仍在开头
+- `.gitignore` 增加 `*.tgz`，避免 `npm pack` 产物被误提交
+- 发布前核对：`npm pack --dry-run` 共 58 个文件，含 `lib/client.bundle.js`、`lib/index.js`、`cordis.patch.yml`、`LICENSE`；`node --check`、`npm run build`、`npm test` 全过
+- 包名 `dsh-simple-chat-edit` 已存在于 registry（0.4.177–0.4.179，latest 0.4.179），本次是 0.4.189 的常规发布，不是包名首发布
+
 ## [0.4.188] — 2026-12-10 · 路由显式要求鉴权，新增 `engines.dsh` 准入声明
 
 - 两条插件路由（`/api/plugins/simple-chat-edit/*` 与旧别名 `/api/plugins/retrace/*`）显式声明 `auth: 'required'`。宿主对 handler 路由本来就默认 `"required"`（`webserver.authPolicy` 的 `auth ?? "required"`，再经 `webserver/authorize` 钩子做同源校验 + 凭据认证），显式写出来是把准入写死、不依赖默认值；handler 自带的 loopback + 同源 Host/Origin 校验仍是第二层防线
